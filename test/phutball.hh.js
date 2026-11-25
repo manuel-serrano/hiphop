@@ -1,228 +1,228 @@
 const dirOffsets = {
-  n:  [ 0, -1],
-  s:  [ 0,  1],
-  e:  [ 1,  0],
-  w:  [-1,  0],
-  nw: [-1, -1],
-  ne: [ 1, -1],
-  sw: [-1,  1],
-  se: [ 1,  1],
+    n:  [ 0, -1],
+    s:  [ 0,  1],
+    e:  [ 1,  0],
+    w:  [-1,  0],
+    nw: [-1, -1],
+    ne: [ 1, -1],
+    sw: [-1,  1],
+    se: [ 1,  1],
 }
 
 function nextTurn(cur) {
-  return cur === "top" ? "bot" : "top"
+    return cur === "top" ? "bot" : "top"
 }
 
 hiphop module Start() {
-  inout thisOccupant;
-  inout nextOccupant;
-  out nextMark;
-  in valid;
+    inout thisOccupant;
+    inout nextOccupant;
+    out nextMark;
+    in valid;
 
-  if (thisOccupant.preval == "ball")
-    if (nextOccupant.preval == "stone") {
-      emit nextMark()
-      if (valid.now) {
-        emit thisOccupant("none")
-        emit nextOccupant("none")
-      }
-    }
+    if (thisOccupant.preval == "ball")
+        if (nextOccupant.preval == "stone") {
+            emit nextMark()
+            if (valid.now) {
+                emit thisOccupant("none")
+                emit nextOccupant("none")
+            }
+        }
 }
 
 hiphop module Continue() {
-  in thisMark;
-  inout nextOccupant;
-  out nextMark;
-  in valid;
+    in thisMark;
+    inout nextOccupant;
+    out nextMark;
+    in valid;
 
-  if (thisMark.now)
-    if (nextOccupant.preval == "stone") {
-      emit nextMark()
-      if (valid.now) {
-        emit nextOccupant("none")
-      }
-    }
+    if (thisMark.now)
+        if (nextOccupant.preval == "stone") {
+            emit nextMark()
+            if (valid.now) {
+                emit nextOccupant("none")
+            }
+        }
 }
 
 hiphop module Land() {
-  in thisMark;
-  inout nextOccupant;
-  out valid;
+    in thisMark;
+    inout nextOccupant;
+    out valid;
 
-  if (thisMark.now)
-    if (nextOccupant.preval == "none") {
-      emit valid()
-      emit nextOccupant("ball")
-    }
+    if (thisMark.now)
+        if (nextOccupant.preval == "none") {
+            emit valid()
+            emit nextOccupant("ball")
+        }
 }
 
 hiphop module Win() {
-  in thisMark;
-  out valid;
-  out win;
-
-  if (thisMark.now) {
-    emit valid()
-    emit win()
-  }
-}
-
-export function stageGame(width, height) {
-  const inXBounds = x => x >= 0 && x < width
-  const inYBounds = y => y >= 0 && y < height
-  const inBounds = (x, y) => inXBounds(x) && inYBounds(y)
-  const acrossGoal = (x, y) => inXBounds(x) && !inYBounds(y)
-
-  const centerX = Math.floor(width/2)
-  const centerY = Math.floor(height/2)
-
-  const xs = [...Array(width).keys()]
-  const ys = [...Array(height).keys()]
-
-  // The instantiations of the rules for a jump in direction `dir`, one set per
-  // cell, and what a successful jump does
-  function jumpInsts(dir) {
-    return hiphop {
-      fork ${xs.map(x => ys.map(y => {
-        const nextX = x + dirOffsets[dir][0]
-        const nextY = y + dirOffsets[dir][1]
-
-        const thisOccupant = `occupant_${x}_${y}`
-        const thisMark = `mark_${x}_${y}`
-        const nextOccupant = `occupant_${nextX}_${nextY}`
-        const nextMark = `mark_${nextX}_${nextY}`
-
-        if (inBounds(nextX, nextY)) {
-          return hiphop {
-            fork {
-              run Start() {
-                jumpValid as valid,
-                ${thisOccupant} as thisOccupant,
-                ${nextOccupant} as nextOccupant,
-                ${nextMark} as nextMark
-              }
-            } par {
-              run Continue() {
-                jumpValid as valid,
-                ${thisMark} as thisMark,
-                ${nextOccupant} as nextOccupant,
-                ${nextMark} as nextMark
-              }
-            } par {
-              run Land() {
-                jumpValid as valid,
-                ${thisMark} as thisMark,
-                ${nextOccupant} as nextOccupant
-              }
-            }
-          }
-        }
-        if (acrossGoal(nextX, nextY)) {
-          return hiphop {
-            run Win() {
-              jumpValid as valid,
-              ${thisMark} as thisMark,
-              ${nextY < 0 ? "winBot" : "winTop"} as win
-            }
-          }
-        }
-        return []
-      }))}
-    }
-  }
-
-  return hiphop module() {
-    // Core signals
-    in command;
+    in thisMark;
     out valid;
     out win;
 
-    // More signals
-    out ...${xs.flatMap(x => ys.map(y => `occupant_${x}_${y}`))};
-    out whoseTurn;
-
-    // Internal signals
-    out ...${xs.flatMap(x => ys.flatMap(y => `mark_${x}_${y}`))};
-    signal jumpValid;
-    signal continuingJump;
-    signal winTop, winBot;
-
-    loop {
-      // Handle reset
-      if (command.nowval === "reset") {
-        emit continuingJump(false)
-        emit win(undefined)
-        emit whoseTurn("top")
-        ${xs.map(x => ys.map(y => hiphop {
-          emit ${`occupant_${x}_${y}`}(
-            x === centerX && y === centerY
-              ? "ball"
-              : "none"
-          )
-        }))}
-      }
-
-      if (continuingJump.preval) {
-        // Handle endTurn
-        if (command.nowval === "endTurn") {
-          emit valid()
-          emit continuingJump(false)
-          emit whoseTurn(nextTurn(whoseTurn.preval))
-
-          // Detect win due to ball position at end of turn
-          ${xs.map(x => [0, height-1].map(y => hiphop {
-            if (this[`occupant_${x}_${y}`].preval === "ball") {
-              emit win(y === 0 ? "bot" : "top")
-            }
-          }))}
-        }
-      } else {
-        // Handle placement
-        ${xs.map(x => ys.map(y => hiphop {
-          if (command.nowval === `place_${x}_${y}`)
-          if (this[`occupant_${x}_${y}`].preval === "none") {
-            emit valid()
-            emit ${`occupant_${x}_${y}`}("stone")
-            emit whoseTurn(nextTurn(whoseTurn.preval))
-          }
-        }))}
-      }
-
-      // Handle jumps: one branch per direction, in an if-else ladder
-      fork {
-        if (command.nowval == "jump_n") {
-          ${jumpInsts("n")}
-        } else if (command.nowval == "jump_s") {
-          ${jumpInsts("s")}
-        } else if (command.nowval == "jump_e") {
-          ${jumpInsts("e")}
-        } else if (command.nowval == "jump_w") {
-          ${jumpInsts("w")}
-        } else if (command.nowval == "jump_nw") {
-          ${jumpInsts("nw")}
-        } else if (command.nowval == "jump_ne") {
-          ${jumpInsts("ne")}
-        } else if (command.nowval == "jump_sw") {
-          ${jumpInsts("sw")}
-        } else if (command.nowval == "jump_se") {
-          ${jumpInsts("se")}
-        }
-      } par {
-        if (winTop.now) {
-          emit win("top")
-        }
-      } par {
-        if (winBot.now) {
-          emit win("bot")
-        }
-      } par {
-        if (jumpValid.now) {
-          emit valid()
-          emit continuingJump(true)
-        }
-      }
-
-      yield
+    if (thisMark.now) {
+        emit valid()
+        emit win()
     }
-  }
+}
+
+export function stageGame(width, height) {
+    const inXBounds = x => x >= 0 && x < width
+    const inYBounds = y => y >= 0 && y < height
+    const inBounds = (x, y) => inXBounds(x) && inYBounds(y)
+    const acrossGoal = (x, y) => inXBounds(x) && !inYBounds(y)
+
+    const centerX = Math.floor(width/2)
+    const centerY = Math.floor(height/2)
+
+    const xs = [...Array(width).keys()]
+    const ys = [...Array(height).keys()]
+
+    // The instantiations of the rules for a jump in direction `dir`, one set per
+    // cell, and what a successful jump does
+    function jumpInsts(dir) {
+        return hiphop {
+            fork ${xs.map(x => ys.map(y => {
+                const nextX = x + dirOffsets[dir][0]
+                const nextY = y + dirOffsets[dir][1]
+
+                const thisOccupant = `occupant_${x}_${y}`
+                const thisMark = `mark_${x}_${y}`
+                const nextOccupant = `occupant_${nextX}_${nextY}`
+                const nextMark = `mark_${nextX}_${nextY}`
+
+                if (inBounds(nextX, nextY)) {
+                    return hiphop {
+                        fork {
+                            run Start() {
+                                jumpValid as valid,
+                                ${thisOccupant} as thisOccupant,
+                                ${nextOccupant} as nextOccupant,
+                                ${nextMark} as nextMark
+                            }
+                        } par {
+                            run Continue() {
+                                jumpValid as valid,
+                                ${thisMark} as thisMark,
+                                ${nextOccupant} as nextOccupant,
+                                ${nextMark} as nextMark
+                            }
+                        } par {
+                            run Land() {
+                                jumpValid as valid,
+                                ${thisMark} as thisMark,
+                                ${nextOccupant} as nextOccupant
+                            }
+                        }
+                    }
+                }
+                if (acrossGoal(nextX, nextY)) {
+                    return hiphop {
+                        run Win() {
+                            jumpValid as valid,
+                            ${thisMark} as thisMark,
+                            ${nextY < 0 ? "winBot" : "winTop"} as win
+                        }
+                    }
+                }
+                return []
+            }))}
+        }
+    }
+
+    return hiphop module() {
+        // Core signals
+        in command;
+        out valid;
+        out win;
+
+        // More signals
+        out ...${xs.flatMap(x => ys.map(y => `occupant_${x}_${y}`))};
+        out whoseTurn;
+
+        // Internal signals
+        out ...${xs.flatMap(x => ys.flatMap(y => `mark_${x}_${y}`))};
+        signal jumpValid;
+        signal continuingJump;
+        signal winTop, winBot;
+
+        loop {
+            // Handle reset
+            if (command.nowval === "reset") {
+                emit continuingJump(false)
+                emit win(undefined)
+                emit whoseTurn("top")
+                ${xs.map(x => ys.map(y => hiphop {
+                    emit ${`occupant_${x}_${y}`}(
+                        x === centerX && y === centerY
+                            ? "ball"
+                            : "none"
+                    )
+                }))}
+            }
+
+            if (continuingJump.preval) {
+                // Handle endTurn
+                if (command.nowval === "endTurn") {
+                    emit valid()
+                    emit continuingJump(false)
+                    emit whoseTurn(nextTurn(whoseTurn.preval))
+
+                    // Detect win due to ball position at end of turn
+                    ${xs.map(x => [0, height-1].map(y => hiphop {
+                        if (this[`occupant_${x}_${y}`].preval === "ball") {
+                            emit win(y === 0 ? "bot" : "top")
+                        }
+                    }))}
+                }
+            } else {
+                // Handle placement
+                ${xs.map(x => ys.map(y => hiphop {
+                    if (command.nowval === `place_${x}_${y}`)
+                        if (this[`occupant_${x}_${y}`].preval === "none") {
+                            emit valid()
+                            emit ${`occupant_${x}_${y}`}("stone")
+                            emit whoseTurn(nextTurn(whoseTurn.preval))
+                        }
+                }))}
+            }
+
+            // Handle jumps: one branch per direction, in an if-else ladder
+            fork {
+                if (command.nowval == "jump_n") {
+                    ${jumpInsts("n")}
+                } else if (command.nowval == "jump_s") {
+                    ${jumpInsts("s")}
+                } else if (command.nowval == "jump_e") {
+                    ${jumpInsts("e")}
+                } else if (command.nowval == "jump_w") {
+                    ${jumpInsts("w")}
+                } else if (command.nowval == "jump_nw") {
+                    ${jumpInsts("nw")}
+                } else if (command.nowval == "jump_ne") {
+                    ${jumpInsts("ne")}
+                } else if (command.nowval == "jump_sw") {
+                    ${jumpInsts("sw")}
+                } else if (command.nowval == "jump_se") {
+                    ${jumpInsts("se")}
+                }
+            } par {
+                if (winTop.now) {
+                    emit win("top")
+                }
+            } par {
+                if (winBot.now) {
+                    emit win("bot")
+                }
+            } par {
+                if (jumpValid.now) {
+                    emit valid()
+                    emit continuingJump(true)
+                }
+            }
+
+            yield
+        }
+    }
 }
