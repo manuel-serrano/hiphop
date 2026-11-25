@@ -19,7 +19,7 @@ hiphop module Start() {
     out nextMark;
     in valid;
 
-    if (thisOccupant.preval == "ball")
+    if (thisOccupant.preval == "ball") {
         if (nextOccupant.preval == "stone") {
             emit nextMark()
             if (valid.now) {
@@ -27,6 +27,7 @@ hiphop module Start() {
                 emit nextOccupant("none")
             }
         }
+    }
 }
 
 hiphop module Continue() {
@@ -35,13 +36,14 @@ hiphop module Continue() {
     out nextMark;
     in valid;
 
-    if (thisMark.now)
+    if (thisMark.now) {
         if (nextOccupant.preval == "stone") {
             emit nextMark()
             if (valid.now) {
                 emit nextOccupant("none")
             }
         }
+    }
 }
 
 hiphop module Land() {
@@ -49,11 +51,12 @@ hiphop module Land() {
     inout nextOccupant;
     out valid;
 
-    if (thisMark.now)
+    if (thisMark.now) {
         if (nextOccupant.preval == "none") {
             emit valid()
             emit nextOccupant("ball")
         }
+    }
 }
 
 hiphop module Win() {
