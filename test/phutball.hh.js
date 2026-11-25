@@ -1,3 +1,6 @@
+import * as hh from "@hop/hiphop";
+
+//==============================================================================
 const dirOffsets = {
     n:  [ 0, -1],
     s:  [ 0,  1],
@@ -70,7 +73,7 @@ hiphop module Win() {
     }
 }
 
-export function stageGame(width, height) {
+function stageGame(width, height) {
     const inXBounds = x => x >= 0 && x < width
     const inYBounds = y => y >= 0 && y < height
     const inBounds = (x, y) => inXBounds(x) && inYBounds(y)
@@ -229,3 +232,78 @@ export function stageGame(width, height) {
         }
     }
 }
+
+//==============================================================================
+const width = 9
+const height = 7
+
+export const mach = new hh.ReactiveMachine(stageGame(width, height))
+mach.outbuf = ""
+
+function dumpState() {
+    const occupants = []
+    for (let y = 0; y < height; y++) {
+        const row = []
+        for (let x = 0; x < width; x++) {
+            const occupant = mach.signals[`occupant_${x}_${y}`].nowval
+            row.push(occupant)
+        }
+        occupants.push(row)
+    }
+
+    const state = JSON.stringify({
+        valid: mach.signals.valid.now,
+        win: mach.signals.win.nowval ?? null,
+        whoseTurn: mach.signals.whoseTurn.nowval,
+        occupants
+    })
+
+    mach.outbuf += `< ${state}\n`
+}
+
+function endTurn() {
+    mach.outbuf += `> endTurn()\n`
+    mach.react({ command: `endTurn` })
+    dumpState()
+}
+
+function place(x, y) {
+    mach.outbuf += `> place(${x}, ${y})\n`
+    mach.react({ command: `place_${x}_${y}` })
+    dumpState()
+}
+
+function jump(...dirs) {
+    mach.outbuf += `> jump(${dirs.join(", ")})\n`
+    for (let dir of dirs) {
+        mach.react({ command: `jump_${dir}` })
+        dumpState()
+    }
+    endTurn()
+}
+
+//==============================================================================
+// Run the example game from the slides
+mach.react({ command: "reset" })
+dumpState()
+
+place(3, 3)
+place(5, 3)
+jump("w")
+
+place(3, 3)
+place(1, 3)
+jump("e", "e")
+
+place(5, 2)
+place(7, 3)
+jump("nw")
+
+place(5, 1)
+place(3, 2)
+jump("e")
+
+place(5, 2)
+place(7, 2)
+
+jump("se", "w", "nw", "sw", "w")
