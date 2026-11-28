@@ -10,7 +10,7 @@ const dirOffsets = {
 }
 
 function nextTurn(cur) {
-    return cur === "top" ? "bot" : "top"
+    return cur === "left" ? "right" : "left"
 }
 
 hiphop module Start() {
@@ -74,7 +74,7 @@ export function stageGame(width, height) {
     const inXBounds = x => x >= 0 && x < width
     const inYBounds = y => y >= 0 && y < height
     const inBounds = (x, y) => inXBounds(x) && inYBounds(y)
-    const acrossGoal = (x, y) => inXBounds(x) && !inYBounds(y)
+    const acrossGoal = (x, y) => !inXBounds(x) && inYBounds(y)
 
     const centerX = Math.floor(width/2)
     const centerY = Math.floor(height/2)
@@ -125,7 +125,7 @@ export function stageGame(width, height) {
                         run Win() {
                             jumpValid as valid,
                             ${thisMark} as thisMark,
-                            ${nextY < 0 ? "winBot" : "winTop"} as win
+                            ${nextX < 0 ? "winRight" : "winLeft"} as win
                         }
                     }
                 }
@@ -148,14 +148,14 @@ export function stageGame(width, height) {
         out ...${xs.flatMap(x => ys.flatMap(y => `mark_${x}_${y}`))};
         signal jumpValid;
         signal continuingJump;
-        signal winTop, winBot;
+        signal winLeft, winRight;
 
         loop {
             // Handle reset
             if (command.nowval === "reset") {
                 emit continuingJump(false)
                 emit win(undefined)
-                emit whoseTurn("top")
+                emit whoseTurn("right")
                 ${xs.map(x => ys.map(y => hiphop {
                     emit ${`occupant_${x}_${y}`}(
                         x === centerX && y === centerY
@@ -173,9 +173,9 @@ export function stageGame(width, height) {
                     emit whoseTurn(nextTurn(whoseTurn.preval))
 
                     // Detect win due to ball position at end of turn
-                    ${xs.map(x => [0, height-1].map(y => hiphop {
+                    ${[0, width-1].map(x => ys.map(y => hiphop {
                         if (this[`occupant_${x}_${y}`].preval === "ball") {
-                            emit win(y === 0 ? "bot" : "top")
+                            emit win(x === 0 ? "right" : "left")
                         }
                     }))}
                 }
@@ -211,12 +211,12 @@ export function stageGame(width, height) {
                     ${jumpInsts("se")}
                 }
             } par {
-                if (winTop.now) {
-                    emit win("top")
+                if (winLeft.now) {
+                    emit win("left")
                 }
             } par {
-                if (winBot.now) {
-                    emit win("bot")
+                if (winRight.now) {
+                    emit win("right")
                 }
             } par {
                 if (jumpValid.now) {
