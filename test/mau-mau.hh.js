@@ -28,11 +28,14 @@ There are a few special situations, based on the rules of Mau-Mau:
   nothing (so play passes to the player afterwards in the same
   instant).
 
-- When a Jack is played, the player that plays the Jack adjusts to be
-  the suit they want the next player to follow with. That is, if one
-  player has the Jack of diamonds, and they want the next player to
-  play with hearts, they just adjust the card they play to be the Jack
-  of hearts before playing it.
+- When a Jack is played, the protocol is that the player that plays
+  the Jack adjusts to be the suit they want the next player to follow
+  with. That is, if one player has the Jack of diamonds, and they want
+  the next player to play with hearts, they just adjust the card they
+  play to be the Jack of hearts before playing it. In the current
+  version, however, the player never changes the suit of the Jack,
+  just making the next player follow whatever suit the Jack they
+  happen to have is.
 
 - When a player plays an Ace, they have to play two cards.
 
@@ -138,7 +141,9 @@ function computePlay(origDiscardPile, origDrawPile, origHand) {
   }
   while (true) {
     for (const card of hand) {
-      if (card.value === discardPile[0].value || card.suit === discardPile[0].suit)
+      if (card.value === discardPile[0].value
+	  || card.suit === discardPile[0].suit
+	  || card.value === "J")
 	return { discardPile: [card].concat(discardPile),
 		 drawPile: drawPile,
 		 hand: hand.filter(item => item !== card) };
