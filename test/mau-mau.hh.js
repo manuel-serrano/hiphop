@@ -169,7 +169,7 @@ function shuffle(cards) {
   }
 }
 
-export const mach = new hh.ReactiveMachine(MauMau());
+export const mach = new hh.ReactiveMachine(MauMau(), {loopSafe: false});
 mach.outbuf = "";
 while (true) {
   const show = cards => cards.map(c => `${c.value}${c.suit}`).join(" ");
