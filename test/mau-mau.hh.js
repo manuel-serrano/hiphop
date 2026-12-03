@@ -40,6 +40,103 @@ is the scoring; a player wins when they go out.
 
 */
 
+function MauMau() {
+  return hiphop module Main() {
+    out p1Skip, p2Skip, p3Skip, p4Skip;
+    out p1Hand, p2Hand, p3Hand, p4Hand;
+    out discardPile, drawPile;
+    out winner;
+    let initialCards = shuffledDeck();
+    let handSize = 5;
+    emit p1Hand(initialCards.slice(handSize*0,handSize*1));
+    emit p2Hand(initialCards.slice(handSize*1,handSize*2));
+    emit p3Hand(initialCards.slice(handSize*2,handSize*3));
+    emit p4Hand(initialCards.slice(handSize*3,handSize*4));
+    emit discardPile([initialCards[handSize*4]]);
+    emit drawPile(initialCards.slice(handSize*4+1));
+    yield;
+    gameOver: fork {
+      loop {
+	run ${Player()}() {
+	  p1Skip as meSkip, 
+	  p2Skip as nextSkip,
+	  p1Hand as myHand,
+	  discardPile, drawPile
+	};
+	run ${Player()}() {
+	  p2Skip as meSkip, 
+	  p3Skip as nextSkip,
+	  p2Hand as myHand,
+	  discardPile, drawPile
+	};
+	run ${Player()}() {
+	  p3Skip as meSkip, 
+	  p4Skip as nextSkip,
+	  p3Hand as myHand,
+	  discardPile, drawPile
+	};
+	run ${Player()}() {
+	  p4Skip as meSkip, 
+	  p1Skip as nextSkip,
+	  p4Hand as myHand,
+	  discardPile, drawPile
+	};
+      }
+    } par {
+      loop {
+	fork {
+	  if (p1Hand.nowval.length === 0) { emit winner("p1"); break gameOver; }
+	} par {
+	  if (p2Hand.nowval.length === 0) { emit winner("p2"); break gameOver; }
+	} par {
+	  if (p3Hand.nowval.length === 0) { emit winner("p3"); break gameOver; }
+	} par {
+	  if (p4Hand.nowval.length === 0) { emit winner("p4"); break gameOver; }
+	};
+	yield;
+      }
+    }
+  }
+}
+
+
+function Player() {
+  return hiphop module () {
+    in meSkip, nextSkip;
+    inout myHand, discardPile, drawPile;
+    out won;
+    if (! meSkip.pre) {
+      let legalplay = computePlay(discardPile.preval, drawPile.preval, myHand.preval);
+      emit discardPile(legalplay.discardPile);
+      emit drawPile(legalplay.drawPile);
+      emit myHand(legalplay.hand);
+      if (discardPile.nowval[0].value == 8) emit nextSkip(true);
+      yield;
+    }
+  }
+}
+
+function computePlay(origDiscardPile, origDrawPile, origHand) {
+  let discardPile = origDiscardPile;
+  let drawPile = origDrawPile;
+  let hand = origHand;
+  while (true) {
+    for (const card of hand) {
+      if (card.value === discardPile[0].value || card.suit === discardPile[0].suit)
+	return { discardPile: [card].concat(discardPile), 
+		 drawPile: drawPile,
+		 hand: hand.filter(item => item !== card) };
+    }
+    if (drawPile.length === 0) {
+      drawPile = discardPile.slice(1);
+      shuffle(drawPile);
+      discardPile = [discardPile[0]];
+    }
+    hand = [drawPile[0]].concat(hand);
+    drawPile = drawPile.slice(1);
+  }
+}
+
 function makeRandom(seed) {
   let state = (seed % 2147483646) + 1;
   const a = 48271;
@@ -72,102 +169,9 @@ function shuffle(cards) {
   }
 }
 
-function computePlay(origDiscardPile, origDrawPile, origHand) {
-  let discardPile = origDiscardPile;
-  let drawPile = origDrawPile;
-  let hand = origHand;
-  while (true) {
-    for (const card of hand) {
-      if (card.value === discardPile[0].value || card.suit === discardPile[0].suit)
-	return { discardPile: [card].concat(discardPile), 
-		 drawPile: drawPile,
-		 hand: hand.filter(item => item !== card) };
-    }
-    if (drawPile.length === 0) {
-      drawPile = discardPile.slice(1);
-      shuffle(drawPile);
-      discardPile = [discardPile[0]];
-    }
-    hand = [drawPile[0]].concat(hand);
-    drawPile = drawPile.slice(1);
-  }
-}
-
-function Player() {
-  return hiphop module () {
-    in meSkip, nextSkip;
-    inout myHand, discardPile, drawPile;
-    out won;
-    if (! meSkip.pre) {
-      let legalplay = computePlay(discardPile.preval, drawPile.preval, myHand.preval);
-      emit discardPile(legalplay.discardPile);
-      emit drawPile(legalplay.drawPile);
-      emit myHand(legalplay.hand);
-      if (discardPile.nowval[0].value == 8) emit nextSkip(true);
-      yield;
-    }
-  }
-}
-
-const mach = new hh.ReactiveMachine(hiphop module Main() {
-  out p1Skip, p2Skip, p3Skip, p4Skip;
-  out p1Hand, p2Hand, p3Hand, p4Hand;
-  out discardPile, drawPile;
-  out winner;
-  let initialCards = shuffledDeck();
-  let handSize = 5;
-  emit p1Hand(initialCards.slice(handSize*0,handSize*1));
-  emit p2Hand(initialCards.slice(handSize*1,handSize*2));
-  emit p3Hand(initialCards.slice(handSize*2,handSize*3));
-  emit p4Hand(initialCards.slice(handSize*3,handSize*4));
-  emit discardPile([initialCards[handSize*4]]);
-  emit drawPile(initialCards.slice(handSize*4+1));
-  yield;
-  gameOver: fork {
-    loop {
-      run ${Player()}() {
-	p1Skip as meSkip, 
-	p2Skip as nextSkip,
-	p1Hand as myHand,
-	discardPile, drawPile
-      };
-      run ${Player()}() {
-	p2Skip as meSkip, 
-	p3Skip as nextSkip,
-	p2Hand as myHand,
-	discardPile, drawPile
-      };
-      run ${Player()}() {
-	p3Skip as meSkip, 
-	p4Skip as nextSkip,
-	p3Hand as myHand,
-	discardPile, drawPile
-      };
-      run ${Player()}() {
-	p4Skip as meSkip, 
-	p1Skip as nextSkip,
-	p4Hand as myHand,
-	discardPile, drawPile
-      };
-    }
-  } par {
-    loop {
-      fork {
-	if (p1Hand.nowval.length === 0) { emit winner("p1"); break gameOver; }
-      } par {
-	if (p2Hand.nowval.length === 0) { emit winner("p2"); break gameOver; }
-      } par {
-	if (p3Hand.nowval.length === 0) { emit winner("p3"); break gameOver; }
-      } par {
-	if (p4Hand.nowval.length === 0) { emit winner("p4"); break gameOver; }
-      };
-      yield;
-    }
-  }
-})
-
-const show = cards => cards.map(c => `${c.value}${c.suit}`).join(" ");
+const mach = new hh.ReactiveMachine(MauMau());
 while (true) {
+  const show = cards => cards.map(c => `${c.value}${c.suit}`).join(" ");
   let sigs = mach.react();
   console.log("discard:", show(mach.signals.discardPile.nowval));
   console.log("draw:   ", show(mach.signals.drawPile.nowval));
