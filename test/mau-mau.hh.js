@@ -18,9 +18,10 @@ the array) of objects that contain two properties: `suit` and
 or "♣", and the value field must be "K" (for king), "Q" (for queen),
 "J" (for jack), "A" (for ace), 10, 9, 8, or 7.
 
-There are a few special situations:
+There are a few special situations, based on the rules of Mau-Mau:
 
-- When a 7 is played, the next player does the draw themselves.
+- When a 7 is played, the next player has to draw two cards (but can
+  still play); this is handled by the player doing the draws themselves.
 
 - When an 8 is played, the player that plays the 8 sets the skip
   signal for the player downstream of them, causing that player to do
@@ -120,13 +121,8 @@ function computePlay(origDiscardPile, origDrawPile, origHand) {
   let discardPile = origDiscardPile;
   let drawPile = origDrawPile;
   let hand = origHand;
-  while (true) {
-    for (const card of hand) {
-      if (card.value === discardPile[0].value || card.suit === discardPile[0].suit)
-	return { discardPile: [card].concat(discardPile), 
-		 drawPile: drawPile,
-		 hand: hand.filter(item => item !== card) };
-    }
+
+  const drawCard = () => {
     if (drawPile.length === 0) {
       drawPile = discardPile.slice(1);
       shuffle(drawPile);
@@ -134,6 +130,20 @@ function computePlay(origDiscardPile, origDrawPile, origHand) {
     }
     hand = [drawPile[0]].concat(hand);
     drawPile = drawPile.slice(1);
+  }
+
+  if (discardPile[0].value === 7) {
+    drawCard();
+    drawCard();
+  }
+  while (true) {
+    for (const card of hand) {
+      if (card.value === discardPile[0].value || card.suit === discardPile[0].suit)
+	return { discardPile: [card].concat(discardPile),
+		 drawPile: drawPile,
+		 hand: hand.filter(item => item !== card) };
+    }
+    drawCard();
   }
 }
 
@@ -174,15 +184,15 @@ mach.outbuf = "";
 while (true) {
   const show = cards => cards.map(c => `${c.value}${c.suit}`).join(" ");
   let sigs = mach.react();
-  mach.outbuf += "discard:" + show(mach.signals.discardPile.nowval) + "\n";
-  mach.outbuf += "draw:   " + show(mach.signals.drawPile.nowval) + "\n";
-  mach.outbuf += "p1:     " + show(mach.signals.p1Hand.nowval) + "\n";
-  mach.outbuf += "p2:     " + show(mach.signals.p2Hand.nowval) + "\n";
-  mach.outbuf += "p3:     " + show(mach.signals.p3Hand.nowval) + "\n";
-  mach.outbuf += "p4:     " + show(mach.signals.p4Hand.nowval) + "\n";
+  mach.outbuf += "discard: " + show(mach.signals.discardPile.nowval) + "\n";
+  mach.outbuf += "draw:    " + show(mach.signals.drawPile.nowval) + "\n";
+  mach.outbuf += "p1:      " + show(mach.signals.p1Hand.nowval) + "\n";
+  mach.outbuf += "p2:      " + show(mach.signals.p2Hand.nowval) + "\n";
+  mach.outbuf += "p3:      " + show(mach.signals.p3Hand.nowval) + "\n";
+  mach.outbuf += "p4:      " + show(mach.signals.p4Hand.nowval) + "\n";
   mach.outbuf += "\n";
   if (mach.signals.winner.now) {
-    mach.outbug += `${mach.signals.winner.nowval} wins\n`
+    mach.outbuf += `${mach.signals.winner.nowval} wins\n`
     break;
   }
 }
