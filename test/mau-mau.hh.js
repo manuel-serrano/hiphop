@@ -169,20 +169,20 @@ function shuffle(cards) {
   }
 }
 
-const mach = new hh.ReactiveMachine(MauMau());
+export const mach = new hh.ReactiveMachine(MauMau());
+mach.outbuf = "";
 while (true) {
   const show = cards => cards.map(c => `${c.value}${c.suit}`).join(" ");
   let sigs = mach.react();
-  console.log("discard:", show(mach.signals.discardPile.nowval));
-  console.log("draw:   ", show(mach.signals.drawPile.nowval));
-  console.log("p1:     ", show(mach.signals.p1Hand.nowval));
-  console.log("p2:     ", show(mach.signals.p2Hand.nowval));
-  console.log("p3:     ", show(mach.signals.p3Hand.nowval));
-  console.log("p4:     ", show(mach.signals.p4Hand.nowval));
-  console.log("");
+  mach.outbuf += "discard:" + show(mach.signals.discardPile.nowval) + "\n";
+  mach.outbuf += "draw:   " + show(mach.signals.drawPile.nowval) + "\n";
+  mach.outbuf += "p1:     " + show(mach.signals.p1Hand.nowval) + "\n";
+  mach.outbuf += "p2:     " + show(mach.signals.p2Hand.nowval) + "\n";
+  mach.outbuf += "p3:     " + show(mach.signals.p3Hand.nowval) + "\n";
+  mach.outbuf += "p4:     " + show(mach.signals.p4Hand.nowval) + "\n";
+  mach.outbuf += "\n";
   if (mach.signals.winner.now) {
-    console.log(`${mach.signals.winner.nowval} wins`);
+    mach.outbug += `${mach.signals.winner.nowval} wins\n`
     break;
   }
 }
-
