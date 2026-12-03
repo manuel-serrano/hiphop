@@ -37,7 +37,8 @@ There are a few special situations, based on the rules of Mau-Mau:
   just making the next player follow whatever suit the Jack they
   happen to have is.
 
-- When a player plays an Ace, they have to play two cards.
+- When a player plays an Ace, they have to play two cards and the
+  second card must also be from the same suit as the Ace.
 
 The business about saying "mau" or "mau mau" is not modelled, neither
 is the scoring; a player wins when they go out.
@@ -143,10 +144,23 @@ function computePlay(origDiscardPile, origDrawPile, origHand) {
     for (const card of hand) {
       if (card.value === discardPile[0].value
 	  || card.suit === discardPile[0].suit
-	  || card.value === "J")
-	return { discardPile: [card].concat(discardPile),
-		 drawPile: drawPile,
-		 hand: hand.filter(item => item !== card) };
+	  || card.value === "J") {
+	if (card.value === "A") {
+	  for (const secondCard of hand) {
+	    if (secondCard.suit === card.suit &&
+		secondCard.value !== "A") {
+	      return { discardPile: [secondCard,card].concat(discardPile),
+		       drawPile: drawPile,
+		       hand: hand.filter(item => item !== card)
+		                 .filter(item => item !== secondCard) };
+	    }
+	  }
+	} else {
+	  return { discardPile: [card].concat(discardPile),
+		   drawPile: drawPile,
+		   hand: hand.filter(item => item !== card) };
+	}
+      }
     }
     drawCard();
   }
