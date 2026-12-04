@@ -48,6 +48,7 @@ is the scoring; a player wins when they go out.
 function MauMau() {
   return hiphop module Main() {
     out p1Skip, p2Skip, p3Skip, p4Skip;
+    out p1DrawTwo, p2DrawTwo, p3DrawTwo, p4DrawTwo;
     out p1Hand, p2Hand, p3Hand, p4Hand;
     out discardPile, drawPile;
     out winner;
@@ -63,26 +64,34 @@ function MauMau() {
     gameOver: fork {
       loop {
 	run ${Player()}() {
-	  p1Skip as meSkip, 
+	  p1Skip as meSkip,
 	  p2Skip as nextSkip,
+	  p1DrawTwo as meDrawTwo,
+	  p2DrawTwo as nextDrawTwo,
 	  p1Hand as myHand,
 	  discardPile, drawPile
 	};
 	run ${Player()}() {
-	  p2Skip as meSkip, 
+	  p2Skip as meSkip,
 	  p3Skip as nextSkip,
+	  p2DrawTwo as meDrawTwo,
+	  p3DrawTwo as nextDrawTwo,
 	  p2Hand as myHand,
 	  discardPile, drawPile
 	};
 	run ${Player()}() {
-	  p3Skip as meSkip, 
+	  p3Skip as meSkip,
 	  p4Skip as nextSkip,
+	  p3DrawTwo as meDrawTwo,
+	  p4DrawTwo as nextDrawTwo,
 	  p3Hand as myHand,
 	  discardPile, drawPile
 	};
 	run ${Player()}() {
-	  p4Skip as meSkip, 
+	  p4Skip as meSkip,
 	  p1Skip as nextSkip,
+	  p4DrawTwo as meDrawTwo,
+	  p1DrawTwo as nextDrawTwo,
 	  p4Hand as myHand,
 	  discardPile, drawPile
 	};
@@ -107,21 +116,27 @@ function MauMau() {
 
 function Player() {
   return hiphop module () {
-    in meSkip, nextSkip;
+    in meSkip, nextSkip, meDrawTwo, nextDrawTwo;
     inout myHand, discardPile, drawPile;
     out won;
     if (! meSkip.pre) {
-      let legalplay = computePlay(discardPile.preval, drawPile.preval, myHand.preval);
+      let legalplay = computePlay(discardPile.preval, drawPile.preval,
+				  myHand.preval, meDrawTwo.pre);
       emit discardPile(legalplay.discardPile);
       emit drawPile(legalplay.drawPile);
       emit myHand(legalplay.hand);
-      if (discardPile.nowval[0].value == 8) emit nextSkip(true);
+      if (legalplay.discarded) {
+	if (discardPile.nowval[0].value == 8)
+	  emit nextSkip(true);
+	if (discardPile.nowval[0].value == 7)
+	  emit nextDrawTwo(true);
+      }
       yield;
     }
   }
 }
 
-function computePlay(origDiscardPile, origDrawPile, origHand) {
+function computePlay(origDiscardPile, origDrawPile, origHand, meDrawTwo) {
   let discardPile = origDiscardPile;
   let drawPile = origDrawPile;
   let hand = origHand;
@@ -136,16 +151,18 @@ function computePlay(origDiscardPile, origDrawPile, origHand) {
     drawPile = drawPile.slice(1);
   }
 
-  if (discardPile[0].value === 7) {
+  if (meDrawTwo) {
     drawCard();
     drawCard();
   }
+
   for (const card of hand) {
     const cardsToPlay = canPlay(card, hand, discardPile[0])
     if (cardsToPlay) {
       return { discardPile: cardsToPlay.concat(discardPile),
 	       drawPile: drawPile,
-	       hand: hand.filter(item => !cardsToPlay.includes(item)) };
+	       hand: hand.filter(item => !cardsToPlay.includes(item)),
+	       discarded: true};
     }
   }
   drawCard();
@@ -153,13 +170,18 @@ function computePlay(origDiscardPile, origDrawPile, origHand) {
   if (cardsToPlay2) {
     return { discardPile: cardsToPlay2.concat(discardPile),
 	     drawPile: drawPile,
-	     hand: hand.filter(item => !cardsToPlay2.includes(item)) };
+	     hand: hand.filter(item => !cardsToPlay2.includes(item)),
+	     discarded: true};
   }
   return { discardPile : discardPile,
 	   drawPile : drawPile,
-	   hand: hand };
+	   hand: hand,
+	   discarded: false};
 }
 
+// canPlay : card listof(card) card -> non-empty-vectorof(card) or false
+// determines if it is legal to play `card` when the discard pile has `discardTop` on it
+// returns the cards played from the hand if legal and false if not legal
 function canPlay(card, hand, discardTop) {
   if (card.value === discardTop.value
       || card.suit === discardTop.suit
