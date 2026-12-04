@@ -147,8 +147,19 @@ function computePlay(origDiscardPile, origDrawPile, origHand, meDrawTwo) {
       shuffle(drawPile);
       discardPile = [discardPile[0]];
     }
-    hand = [drawPile[0]].concat(hand);
+    // make sure we keep "A"s at the "front" of the
+    // hand so we try to play them as soon as possible
+    // there are some degenerate situations that can
+    // happen if all four players have acces and always
+    // put off trying to play them.
+    const drawnCard = drawPile[0];
+    if (drawnCard.value === "A") {
+      hand = [drawnCard].concat(hand);
+    } else {
+      hand = hand.concat([drawnCard])
+    }
     drawPile = drawPile.slice(1);
+    return drawnCard;
   }
 
   if (meDrawTwo) {
@@ -165,8 +176,8 @@ function computePlay(origDiscardPile, origDrawPile, origHand, meDrawTwo) {
 	       discarded: true};
     }
   }
-  drawCard();
-  const cardsToPlay2 = canPlay(hand[0], hand, discardPile[0]);
+  const drawnCard = drawCard();
+  const cardsToPlay2 = canPlay(drawnCard, hand, discardPile[0]);
   if (cardsToPlay2) {
     return { discardPile: cardsToPlay2.concat(discardPile),
 	     drawPile: drawPile,
