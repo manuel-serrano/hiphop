@@ -38,21 +38,24 @@ There are a few special situations, based on the rules of Mau-Mau:
   happen to have is.
 
 - When a player plays an Ace, they have to play two cards and the
-  second card must also be from the same suit as the Ace.
+  second card must also be from the same suit as the Ace. One
+  interpretation of the rules on Wikipedia suggest that a second Ace
+  could also be played but that seems questionable so we don't do it
+  here.
 
 The business about saying "mau" or "mau mau" is not modelled, neither
 is the scoring; a player wins when they go out.
 
 */
 
-function MauMau() {
+function MauMau(random) {
   return hiphop module Main() {
     out p1Skip, p2Skip, p3Skip, p4Skip;
     out p1DrawTwo, p2DrawTwo, p3DrawTwo, p4DrawTwo;
     out p1Hand, p2Hand, p3Hand, p4Hand;
     out discardPile, drawPile;
     out winner;
-    let initialCards = shuffledDeck();
+    let initialCards = shuffledDeck(random);
     let handSize = 5;
     emit p1Hand(initialCards.slice(handSize*0,handSize*1));
     emit p2Hand(initialCards.slice(handSize*1,handSize*2));
@@ -63,80 +66,81 @@ function MauMau() {
     yield;
     gameOver: fork {
       loop {
-	run ${Player()}() {
-	  p1Skip as meSkip,
-	  p2Skip as nextSkip,
-	  p1DrawTwo as meDrawTwo,
-	  p2DrawTwo as nextDrawTwo,
-	  p1Hand as myHand,
-	  discardPile, drawPile
-	};
-	run ${Player()}() {
-	  p2Skip as meSkip,
-	  p3Skip as nextSkip,
-	  p2DrawTwo as meDrawTwo,
-	  p3DrawTwo as nextDrawTwo,
-	  p2Hand as myHand,
-	  discardPile, drawPile
-	};
-	run ${Player()}() {
-	  p3Skip as meSkip,
-	  p4Skip as nextSkip,
-	  p3DrawTwo as meDrawTwo,
-	  p4DrawTwo as nextDrawTwo,
-	  p3Hand as myHand,
-	  discardPile, drawPile
-	};
-	run ${Player()}() {
-	  p4Skip as meSkip,
-	  p1Skip as nextSkip,
-	  p4DrawTwo as meDrawTwo,
-	  p1DrawTwo as nextDrawTwo,
-	  p4Hand as myHand,
-	  discardPile, drawPile
-	};
+        run ${Player(random)}() {
+          p1Skip as meSkip,
+          p2Skip as nextSkip,
+          p1DrawTwo as meDrawTwo,
+          p2DrawTwo as nextDrawTwo,
+          p1Hand as myHand,
+          discardPile, drawPile
+        };
+        run ${Player(random)}() {
+          p2Skip as meSkip,
+          p3Skip as nextSkip,
+          p2DrawTwo as meDrawTwo,
+          p3DrawTwo as nextDrawTwo,
+          p2Hand as myHand,
+          discardPile, drawPile
+        };
+        run ${Player(random)}() {
+          p3Skip as meSkip,
+          p4Skip as nextSkip,
+          p3DrawTwo as meDrawTwo,
+          p4DrawTwo as nextDrawTwo,
+          p3Hand as myHand,
+          discardPile, drawPile
+        };
+        run ${Player(random)}() {
+          p4Skip as meSkip,
+          p1Skip as nextSkip,
+          p4DrawTwo as meDrawTwo,
+          p1DrawTwo as nextDrawTwo,
+          p4Hand as myHand,
+          discardPile, drawPile
+        };
       }
     } par {
       loop {
-	fork {
-	  if (p1Hand.nowval.length === 0) { emit winner("p1"); break gameOver; }
-	} par {
-	  if (p2Hand.nowval.length === 0) { emit winner("p2"); break gameOver; }
-	} par {
-	  if (p3Hand.nowval.length === 0) { emit winner("p3"); break gameOver; }
-	} par {
-	  if (p4Hand.nowval.length === 0) { emit winner("p4"); break gameOver; }
-	};
-	yield;
+        fork {
+          if (p1Hand.nowval.length === 0) { emit winner("p1"); break gameOver; }
+        } par {
+          if (p2Hand.nowval.length === 0) { emit winner("p2"); break gameOver; }
+        } par {
+          if (p3Hand.nowval.length === 0) { emit winner("p3"); break gameOver; }
+        } par {
+          if (p4Hand.nowval.length === 0) { emit winner("p4"); break gameOver; }
+        };
+        yield;
       }
     }
   }
 }
 
 
-function Player() {
+function Player(random) {
   return hiphop module () {
     in meSkip, nextSkip, meDrawTwo, nextDrawTwo;
     inout myHand, discardPile, drawPile;
     out won;
     if (! meSkip.pre) {
-      let legalplay = computePlay(discardPile.preval, drawPile.preval,
-				  myHand.preval, meDrawTwo.pre);
+      let legalplay = computePlay(random,
+                                  discardPile.preval, drawPile.preval,
+                                  myHand.preval, meDrawTwo.pre);
       emit discardPile(legalplay.discardPile);
       emit drawPile(legalplay.drawPile);
       emit myHand(legalplay.hand);
       if (legalplay.discarded) {
-	if (discardPile.nowval[0].value == 8)
-	  emit nextSkip(true);
-	if (discardPile.nowval[0].value == 7)
-	  emit nextDrawTwo(true);
+        if (discardPile.nowval[0].value == 8)
+          emit nextSkip(true);
+        if (discardPile.nowval[0].value == 7)
+          emit nextDrawTwo(true);
       }
       yield;
     }
   }
 }
 
-function computePlay(origDiscardPile, origDrawPile, origHand, meDrawTwo) {
+function computePlay(random, origDiscardPile, origDrawPile, origHand, meDrawTwo) {
   let discardPile = origDiscardPile;
   let drawPile = origDrawPile;
   let hand = origHand;
@@ -144,7 +148,7 @@ function computePlay(origDiscardPile, origDrawPile, origHand, meDrawTwo) {
   const drawCard = () => {
     if (drawPile.length === 0) {
       drawPile = discardPile.slice(1);
-      shuffle(drawPile);
+      shuffle(random, drawPile);
       discardPile = [discardPile[0]];
     }
     // make sure we keep "A"s at the "front" of the
@@ -221,20 +225,18 @@ function makeRandom(seed) {
   };
 }
 
-const random = makeRandom(42);
-
-function shuffledDeck() {
+function shuffledDeck(random) {
   let cards = [];
   for (const suit of ["♥", "♠", "♦", "♣"]) {
     for (const value of ["A", "K", "Q", "J", 10, 9, 8, 7]) {
       cards.push({suit: suit, value: value});
     }
   }
-  shuffle(cards);
+  shuffle(random, cards);
   return cards;
 }
 
-function shuffle(cards) {
+function shuffle(random, cards) {
   for (let i = cards.length - 1; i > 0; i--) {
     const j = random(i + 1);
     const tmp = cards[i];
@@ -243,20 +245,37 @@ function shuffle(cards) {
   }
 }
 
-export const mach = new hh.ReactiveMachine(MauMau(), {loopSafe: false});
-mach.outbuf = "";
-while (true) {
-  const show = cards => cards.map(c => `${c.value}${c.suit}`).join(" ");
-  let sigs = mach.react();
-  mach.outbuf += "discard: " + show(mach.signals.discardPile.nowval) + "\n";
-  mach.outbuf += "draw:    " + show(mach.signals.drawPile.nowval) + "\n";
-  mach.outbuf += "p1:      " + show(mach.signals.p1Hand.nowval) + "\n";
-  mach.outbuf += "p2:      " + show(mach.signals.p2Hand.nowval) + "\n";
-  mach.outbuf += "p3:      " + show(mach.signals.p3Hand.nowval) + "\n";
-  mach.outbuf += "p4:      " + show(mach.signals.p4Hand.nowval) + "\n";
-  mach.outbuf += "\n";
-  if (mach.signals.winner.now) {
-    mach.outbuf += `${mach.signals.winner.nowval} wins\n`
-    break;
+function playMauMau(seed) {
+  const mach = new hh.ReactiveMachine(MauMau(makeRandom(seed)), {loopSafe: false});
+  mach.outbuf = "playing with seed" + seed + "\n";
+  while (true) {
+    const show = cards => cards.map(c => `${c.value}${c.suit}`).join(" ");
+    let sigs = mach.react();
+    mach.outbuf += "discard: " + show(mach.signals.discardPile.nowval) + "\n";
+    mach.outbuf += "draw:    " + show(mach.signals.drawPile.nowval) + "\n";
+    mach.outbuf += "p1:      " + show(mach.signals.p1Hand.nowval) + "\n";
+    mach.outbuf += "p2:      " + show(mach.signals.p2Hand.nowval) + "\n";
+    mach.outbuf += "p3:      " + show(mach.signals.p3Hand.nowval) + "\n";
+    mach.outbuf += "p4:      " + show(mach.signals.p4Hand.nowval) + "\n";
+    mach.outbuf += "\n";
+    if (mach.signals.winner.now) {
+      mach.outbuf += `${mach.signals.winner.nowval} wins\n`
+      break;
+    }
   }
+  return mach
 }
+
+export const mach = playMauMau(42);
+const mach2 = playMauMau(2);
+const mach3 = playMauMau(3);
+const mach4 = playMauMau(4);
+const mach5 = playMauMau(5);
+const mach6 = playMauMau(6);
+
+mach.outbuf +=
+    "\n" + mach2.outbuf
+  + "\n" + mach3.outbuf
+  + "\n" + mach4.outbuf
+  + "\n" + mach5.outbuf
+  + "\n" + mach6.outbuf

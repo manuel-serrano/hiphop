@@ -1,3 +1,4 @@
+playing with seed42
 discard: A♣
 draw:    Q♦ 8♦ 7♥ Q♥ J♥ 10♥ K♦ K♠ K♣ 10♦ A♥
 p1:      10♠ 9♥ K♥ Q♠ Q♣
@@ -73,209 +74,1218 @@ draw:    Q♥ J♥ 10♥ K♦ K♠ K♣ 10♦ A♥
 p1:      9♥ K♥ Q♠
 p2:      8♣ A♦ 8♥
 p3:      9♠ 7♦ 9♣ 9♦
-p4:      7♥ A♠ 7♠ 7♣
+p4:      A♠ 7♠ 7♣ 7♥
+
+discard: 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
+draw:    J♥ 10♥ K♦ K♠ K♣ 10♦ A♥
+p1:      9♥ K♥ Q♠ Q♥
+p2:      8♣ A♦ 8♥
+p3:      9♠ 7♦ 9♣ 9♦
+p4:      A♠ 7♠ 7♣ 7♥
 
 discard: 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    Q♥ J♥ 10♥ K♦ K♠ K♣ 10♦ A♥
-p1:      9♥ K♥ Q♠
+draw:    J♥ 10♥ K♦ K♠ K♣ 10♦ A♥
+p1:      9♥ K♥ Q♠ Q♥
 p2:      A♦ 8♥
 p3:      9♠ 7♦ 9♣ 9♦
-p4:      7♥ A♠ 7♠ 7♣
+p4:      A♠ 7♠ 7♣ 7♥
 
 discard: 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    Q♥ J♥ 10♥ K♦ K♠ K♣ 10♦ A♥
-p1:      9♥ K♥ Q♠
+draw:    J♥ 10♥ K♦ K♠ K♣ 10♦ A♥
+p1:      9♥ K♥ Q♠ Q♥
 p2:      A♦ 8♥
 p3:      9♠ 7♦ 9♣ 9♦
-p4:      7♥ A♠ 7♠
+p4:      A♠ 7♠ 7♥
 
 discard: J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    10♥ K♦ K♠ K♣ 10♦ A♥
-p1:      Q♥ 9♥ K♥ Q♠
+draw:    K♦ K♠ K♣ 10♦ A♥
+p1:      9♥ K♥ Q♠ Q♥ 10♥
 p2:      A♦ 8♥
 p3:      9♠ 7♦ 9♣ 9♦
-p4:      7♥ A♠ 7♠
+p4:      A♠ 7♠ 7♥
 
 discard: 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    10♥ K♦ K♠ K♣ 10♦ A♥
-p1:      Q♥ 9♥ K♥ Q♠
+draw:    K♦ K♠ K♣ 10♦ A♥
+p1:      9♥ K♥ Q♠ Q♥ 10♥
 p2:      A♦
 p3:      9♠ 7♦ 9♣ 9♦
-p4:      7♥ A♠ 7♠
+p4:      A♠ 7♠ 7♥
 
 discard: 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    10♥ K♦ K♠ K♣ 10♦ A♥
-p1:      Q♥ 9♥ K♥ Q♠
+draw:    K♦ K♠ K♣ 10♦ A♥
+p1:      9♥ K♥ Q♠ Q♥ 10♥
 p2:      A♦
 p3:      9♠ 7♦ 9♣ 9♦
 p4:      A♠ 7♠
 
-discard: 10♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    K♠ K♣ 10♦ A♥
-p1:      K♦ Q♥ 9♥ K♥ Q♠
-p2:      A♦
-p3:      9♠ 7♦ 9♣ 9♦
-p4:      A♠ 7♠
-
-discard: 10♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
+discard: 9♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
 draw:    K♣ 10♦ A♥
-p1:      K♦ Q♥ 9♥ K♥ Q♠
-p2:      K♠ A♦
+p1:      K♥ Q♠ Q♥ 10♥ K♦ K♠
+p2:      A♦
 p3:      9♠ 7♦ 9♣ 9♦
 p4:      A♠ 7♠
 
-discard: 10♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
+discard: 9♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
 draw:    10♦ A♥
-p1:      K♦ Q♥ 9♥ K♥ Q♠
-p2:      K♠ A♦
-p3:      K♣ 9♠ 7♦ 9♣ 9♦
-p4:      A♠ 7♠
-
-discard: 10♦ 10♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    A♥
-p1:      K♦ Q♥ 9♥ K♥ Q♠
-p2:      K♠ A♦
-p3:      K♣ 9♠ 7♦ 9♣ 9♦
-p4:      A♠ 7♠
-
-discard: K♦ 10♦ 10♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    A♥
-p1:      Q♥ 9♥ K♥ Q♠
-p2:      K♠ A♦
-p3:      K♣ 9♠ 7♦ 9♣ 9♦
-p4:      A♠ 7♠
-
-discard: K♠ K♦ 10♦ 10♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    A♥
-p1:      Q♥ 9♥ K♥ Q♠
-p2:      A♦
-p3:      K♣ 9♠ 7♦ 9♣ 9♦
-p4:      A♠ 7♠
-
-discard: K♣ K♠ K♦ 10♦ 10♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
-draw:    A♥
-p1:      Q♥ 9♥ K♥ Q♠
-p2:      A♦
+p1:      K♥ Q♠ Q♥ 10♥ K♦ K♠
+p2:      A♦ K♣
 p3:      9♠ 7♦ 9♣ 9♦
 p4:      A♠ 7♠
 
-discard: K♣ K♠ K♦ 10♦ 10♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
+discard: 9♠ 9♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
+draw:    10♦ A♥
+p1:      K♥ Q♠ Q♥ 10♥ K♦ K♠
+p2:      A♦ K♣
+p3:      7♦ 9♣ 9♦
+p4:      A♠ 7♠
+
+discard: 7♠ A♠ 9♠ 9♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
+draw:    10♦ A♥
+p1:      K♥ Q♠ Q♥ 10♥ K♦ K♠
+p2:      A♦ K♣
+p3:      7♦ 9♣ 9♦
+p4:      
+
+p4 wins
+
+playing with seed2
+discard: J♣
+draw:    8♦ 9♥ Q♦ 10♥ 8♠ 7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      7♣ K♥ 10♠ 9♣ 8♣
+p2:      K♦ A♦ 9♦ 7♦ 8♥
+p3:      J♥ Q♣ J♠ Q♥ 10♣
+p4:      Q♠ K♠ 9♠ A♠ 10♦
+
+discard: 7♣ J♣
+draw:    8♦ 9♥ Q♦ 10♥ 8♠ 7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      K♥ 10♠ 9♣ 8♣
+p2:      K♦ A♦ 9♦ 7♦ 8♥
+p3:      J♥ Q♣ J♠ Q♥ 10♣
+p4:      Q♠ K♠ 9♠ A♠ 10♦
+
+discard: 7♦ 7♣ J♣
+draw:    Q♦ 10♥ 8♠ 7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      K♥ 10♠ 9♣ 8♣
+p2:      K♦ A♦ 9♦ 8♥ 8♦ 9♥
+p3:      J♥ Q♣ J♠ Q♥ 10♣
+p4:      Q♠ K♠ 9♠ A♠ 10♦
+
+discard: J♥ 7♦ 7♣ J♣
+draw:    8♠ 7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      K♥ 10♠ 9♣ 8♣
+p2:      K♦ A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ J♠ Q♥ 10♣ Q♦ 10♥
+p4:      Q♠ K♠ 9♠ A♠ 10♦
+
+discard: J♥ 7♦ 7♣ J♣
+draw:    7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      K♥ 10♠ 9♣ 8♣
+p2:      K♦ A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ J♠ Q♥ 10♣ Q♦ 10♥
+p4:      Q♠ K♠ 9♠ A♠ 10♦ 8♠
+
+discard: K♥ J♥ 7♦ 7♣ J♣
+draw:    7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      10♠ 9♣ 8♣
+p2:      K♦ A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ J♠ Q♥ 10♣ Q♦ 10♥
+p4:      Q♠ K♠ 9♠ A♠ 10♦ 8♠
+
+discard: K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      10♠ 9♣ 8♣
+p2:      A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ J♠ Q♥ 10♣ Q♦ 10♥
+p4:      Q♠ K♠ 9♠ A♠ 10♦ 8♠
+
+discard: J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      10♠ 9♣ 8♣
+p2:      A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ Q♦ 10♥
+p4:      Q♠ K♠ 9♠ A♠ 10♦ 8♠
+
+discard: Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      10♠ 9♣ 8♣
+p2:      A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ Q♦ 10♥
+p4:      K♠ 9♠ A♠ 10♦ 8♠
+
+discard: 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    7♠ K♣ J♦ A♣ 7♥ A♥
+p1:      9♣ 8♣
+p2:      A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ Q♦ 10♥
+p4:      K♠ 9♠ A♠ 10♦ 8♠
+
+discard: 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    K♣ J♦ A♣ 7♥ A♥
+p1:      9♣ 8♣
+p2:      A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ Q♦ 10♥
+p4:      K♠ 9♠ A♠ 10♦ 8♠
+
+discard: J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    A♣ 7♥ A♥
+p1:      9♣ 8♣
+p2:      A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ Q♦ 10♥ K♣
+p4:      K♠ 9♠ A♠ 10♦ 8♠
+
+discard: 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    A♣ 7♥ A♥
+p1:      9♣ 8♣
+p2:      A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ Q♦ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
+
+discard: 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    7♥ A♥
+p1:      A♣ 9♣ 8♣
+p2:      A♦ 9♦ 8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ Q♦ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
+
+discard: 9♦ A♦ 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    7♥ A♥
+p1:      A♣ 9♣ 8♣
+p2:      8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ Q♦ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
+
+discard: Q♦ 9♦ A♦ 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    7♥ A♥
+p1:      A♣ 9♣ 8♣
+p2:      8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
+
+discard: Q♦ 9♦ A♦ 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    A♥
+p1:      A♣ 9♣ 8♣
+p2:      8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠ 7♥
+
+discard: Q♦ 9♦ A♦ 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
 draw:    
-p1:      Q♥ 9♥ K♥ Q♠
-p2:      A♦
-p3:      9♠ 7♦ 9♣ 9♦
-p4:      A♥ A♠ 7♠
+p1:      A♥ A♣ 9♣ 8♣
+p2:      8♥ 8♦ 9♥
+p3:      Q♣ Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠ 7♥
 
-discard: K♥ K♣ K♠ K♦ 10♦ 10♥ 7♥ 8♥ J♥ 7♣ 8♣ 8♦ Q♦ J♦ 8♠ 10♠ J♠ 10♣ J♣ Q♣ A♣
+discard: 8♦ Q♦ 9♦ A♦ 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
 draw:    
-p1:      Q♥ 9♥ Q♠
-p2:      A♦
-p3:      9♠ 7♦ 9♣ 9♦
-p4:      A♥ A♠ 7♠
+p1:      A♥ A♣ 9♣ 8♣
+p2:      8♥ 9♥
+p3:      Q♣ Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠ 7♥
 
-discard: K♥
-draw:    7♣ 10♠ 10♥ Q♦ J♦ K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      Q♥ 9♥ Q♠
-p2:      10♦ A♦
-p3:      9♠ 7♦ 9♣ 9♦
-p4:      A♥ A♠ 7♠
+discard: 8♠ 8♦ Q♦ 9♦ A♦ 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    
+p1:      A♥ A♣ 9♣ 8♣
+p2:      8♥ 9♥
+p3:      Q♣ Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 7♥
 
-discard: K♥
-draw:    10♠ 10♥ Q♦ J♦ K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      Q♥ 9♥ Q♠
-p2:      10♦ A♦
-p3:      7♣ 9♠ 7♦ 9♣ 9♦
-p4:      A♥ A♠ 7♠
+discard: 8♥ 8♠ 8♦ Q♦ 9♦ A♦ 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    
+p1:      A♥ A♣ 9♣ 8♣
+p2:      9♥
+p3:      Q♣ Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 7♥
 
-discard: K♥
-draw:    10♥ Q♦ J♦ K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      Q♥ 9♥ Q♠
-p2:      10♦ A♦
-p3:      7♣ 9♠ 7♦ 9♣ 9♦
-p4:      10♠ A♥ A♠ 7♠
+discard: 7♥ 8♥ 8♠ 8♦ Q♦ 9♦ A♦ 10♦ J♦ 7♠ 10♠ Q♠ J♠ K♦ K♥ J♥ 7♦ 7♣ J♣
+draw:    
+p1:      A♥ A♣ 9♣ 8♣
+p2:      9♥
+p3:      Q♣ Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠
 
-discard: Q♥ K♥
-draw:    10♥ Q♦ J♦ K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥ Q♠
-p2:      10♦ A♦
-p3:      7♣ 9♠ 7♦ 9♣ 9♦
-p4:      10♠ A♥ A♠ 7♠
+discard: J♣ 7♥
+draw:    K♦ 8♠ Q♠ Q♦ K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ A♣ 9♣ 8♣ 10♦
+p2:      9♥
+p3:      Q♣ Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠
 
-discard: 10♥ Q♥ K♥
-draw:    Q♦ J♦ K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥ Q♠
-p2:      10♦ A♦
-p3:      7♣ 9♠ 7♦ 9♣ 9♦
-p4:      10♠ A♥ A♠ 7♠
+discard: J♣ 7♥
+draw:    8♠ Q♠ Q♦ K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ A♣ 9♣ 8♣ 10♦
+p2:      9♥ K♦
+p3:      Q♣ Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠
 
-discard: 10♥ Q♥ K♥
-draw:    J♦ K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥ Q♠
-p2:      10♦ A♦
-p3:      Q♦ 7♣ 9♠ 7♦ 9♣ 9♦
-p4:      10♠ A♥ A♠ 7♠
+discard: Q♣ J♣ 7♥
+draw:    8♠ Q♠ Q♦ K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ A♣ 9♣ 8♣ 10♦
+p2:      9♥ K♦
+p3:      Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠
 
-discard: 10♠ 10♥ Q♥ K♥
-draw:    J♦ K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥ Q♠
-p2:      10♦ A♦
-p3:      Q♦ 7♣ 9♠ 7♦ 9♣ 9♦
-p4:      A♥ A♠ 7♠
+discard: Q♣ J♣ 7♥
+draw:    Q♠ Q♦ K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ A♣ 9♣ 8♣ 10♦
+p2:      9♥ K♦
+p3:      Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
 
-discard: Q♠ 10♠ 10♥ Q♥ K♥
-draw:    J♦ K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥
-p2:      10♦ A♦
-p3:      Q♦ 7♣ 9♠ 7♦ 9♣ 9♦
-p4:      A♥ A♠ 7♠
+discard: 9♣ A♣ Q♣ J♣ 7♥
+draw:    Q♠ Q♦ K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ 8♣ 10♦
+p2:      9♥ K♦
+p3:      Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
 
-discard: J♦ Q♠ 10♠ 10♥ Q♥ K♥
-draw:    K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥
-p2:      10♦ A♦
-p3:      Q♦ 7♣ 9♠ 7♦ 9♣ 9♦
-p4:      A♥ A♠ 7♠
+discard: 9♥ 9♣ A♣ Q♣ J♣ 7♥
+draw:    Q♠ Q♦ K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ 8♣ 10♦
+p2:      K♦
+p3:      Q♥ 10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
 
-discard: Q♦ J♦ Q♠ 10♠ 10♥ Q♥ K♥
-draw:    K♠ 8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥
-p2:      10♦ A♦
-p3:      7♣ 9♠ 7♦ 9♣ 9♦
-p4:      A♥ A♠ 7♠
+discard: Q♥ 9♥ 9♣ A♣ Q♣ J♣ 7♥
+draw:    Q♠ Q♦ K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ 8♣ 10♦
+p2:      K♦
+p3:      10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
 
-discard: Q♦ J♦ Q♠ 10♠ 10♥ Q♥ K♥
-draw:    8♦ J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥
-p2:      10♦ A♦
-p3:      7♣ 9♠ 7♦ 9♣ 9♦
-p4:      K♠ A♥ A♠ 7♠
+discard: Q♠ Q♥ 9♥ 9♣ A♣ Q♣ J♣ 7♥
+draw:    Q♦ K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ 8♣ 10♦
+p2:      K♦
+p3:      10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
 
-discard: 8♦ Q♦ J♦ Q♠ 10♠ 10♥ Q♥ K♥
-draw:    J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥
-p2:      10♦ A♦
-p3:      7♣ 9♠ 7♦ 9♣ 9♦
-p4:      K♠ A♥ A♠ 7♠
+discard: Q♦ Q♠ Q♥ 9♥ 9♣ A♣ Q♣ J♣ 7♥
+draw:    K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ 8♣ 10♦
+p2:      K♦
+p3:      10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
 
-discard: 7♦ 8♦ Q♦ J♦ Q♠ 10♠ 10♥ Q♥ K♥
-draw:    J♥ 8♠ J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥
-p2:      10♦ A♦
-p3:      7♣ 9♠ 9♣ 9♦
-p4:      K♠ A♥ A♠ 7♠
+discard: K♦ Q♦ Q♠ Q♥ 9♥ 9♣ A♣ Q♣ J♣ 7♥
+draw:    K♥ 10♠ J♠ J♥ 7♣ J♦ 8♥ A♦ 8♦ 7♠ 7♦ 9♦
+p1:      A♥ 8♣ 10♦
+p2:      
+p3:      10♣ 10♥ K♣
+p4:      K♠ 9♠ A♠ 8♠
 
-discard: J♥ 7♦ 8♦ Q♦ J♦ Q♠ 10♠ 10♥ Q♥ K♥
-draw:    J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
-p1:      9♥
-p2:      10♦ A♦
-p3:      7♣ 9♠ 9♣ 9♦
-p4:      8♠ K♠ A♥ A♠ 7♠
+p2 wins
 
-discard: 9♥ J♥ 7♦ 8♦ Q♦ J♦ Q♠ 10♠ 10♥ Q♥ K♥
-draw:    J♣ A♣ 8♥ Q♣ 8♣ J♠ K♣ K♦ 7♥ 10♣
+playing with seed3
+discard: 9♥
+draw:    7♥ 8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      K♦ 7♦ 10♣ 8♣ 9♠
+p2:      J♥ 7♠ Q♦ K♠ Q♣
+p3:      9♦ Q♥ J♠ 9♣ J♣
+p4:      A♠ 7♣ J♦ 10♥ 8♥
+
+discard: 9♠ 9♥
+draw:    7♥ 8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      K♦ 7♦ 10♣ 8♣
+p2:      J♥ 7♠ Q♦ K♠ Q♣
+p3:      9♦ Q♥ J♠ 9♣ J♣
+p4:      A♠ 7♣ J♦ 10♥ 8♥
+
+discard: J♥ 9♠ 9♥
+draw:    7♥ 8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      K♦ 7♦ 10♣ 8♣
+p2:      7♠ Q♦ K♠ Q♣
+p3:      9♦ Q♥ J♠ 9♣ J♣
+p4:      A♠ 7♣ J♦ 10♥ 8♥
+
+discard: Q♥ J♥ 9♠ 9♥
+draw:    7♥ 8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      K♦ 7♦ 10♣ 8♣
+p2:      7♠ Q♦ K♠ Q♣
+p3:      9♦ J♠ 9♣ J♣
+p4:      A♠ 7♣ J♦ 10♥ 8♥
+
+discard: J♦ Q♥ J♥ 9♠ 9♥
+draw:    7♥ 8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      K♦ 7♦ 10♣ 8♣
+p2:      7♠ Q♦ K♠ Q♣
+p3:      9♦ J♠ 9♣ J♣
+p4:      A♠ 7♣ 10♥ 8♥
+
+discard: K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    7♥ 8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      7♦ 10♣ 8♣
+p2:      7♠ Q♦ K♠ Q♣
+p3:      9♦ J♠ 9♣ J♣
+p4:      A♠ 7♣ 10♥ 8♥
+
+discard: Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    7♥ 8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      7♦ 10♣ 8♣
+p2:      7♠ K♠ Q♣
+p3:      9♦ J♠ 9♣ J♣
+p4:      A♠ 7♣ 10♥ 8♥
+
+discard: 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    7♥ 8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      7♦ 10♣ 8♣
+p2:      7♠ K♠ Q♣
+p3:      J♠ 9♣ J♣
+p4:      A♠ 7♣ 10♥ 8♥
+
+discard: 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      7♦ 10♣ 8♣
+p2:      7♠ K♠ Q♣
+p3:      J♠ 9♣ J♣
+p4:      A♠ 7♣ 10♥ 8♥ 7♥
+
+discard: 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    8♦ K♣ 8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      10♣ 8♣
+p2:      7♠ K♠ Q♣
+p3:      J♠ 9♣ J♣
+p4:      A♠ 7♣ 10♥ 8♥ 7♥
+
+discard: 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    8♠ K♥ 10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      10♣ 8♣
+p2:      K♠ Q♣ 8♦ K♣
+p3:      J♠ 9♣ J♣
+p4:      A♠ 7♣ 10♥ 8♥ 7♥
+
+discard: J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    10♦ A♣ A♦ 10♠ Q♠ A♥
+p1:      10♣ 8♣
+p2:      K♠ Q♣ 8♦ K♣
+p3:      9♣ J♣ 8♠ K♥
+p4:      A♠ 7♣ 10♥ 8♥ 7♥
+
+discard: J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    A♣ A♦ 10♠ Q♠ A♥
+p1:      10♣ 8♣
+p2:      K♠ Q♣ 8♦ K♣
+p3:      9♣ J♣ 8♠ K♥
+p4:      A♠ 7♣ 10♥ 8♥ 7♥ 10♦
+
+discard: J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    A♦ 10♠ Q♠ A♥
+p1:      A♣ 10♣ 8♣
+p2:      K♠ Q♣ 8♦ K♣
+p3:      9♣ J♣ 8♠ K♥
+p4:      A♠ 7♣ 10♥ 8♥ 7♥ 10♦
+
+discard: K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    A♦ 10♠ Q♠ A♥
+p1:      A♣ 10♣ 8♣
+p2:      Q♣ 8♦ K♣
+p3:      9♣ J♣ 8♠ K♥
+p4:      A♠ 7♣ 10♥ 8♥ 7♥ 10♦
+
+discard: J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    A♦ 10♠ Q♠ A♥
+p1:      A♣ 10♣ 8♣
+p2:      Q♣ 8♦ K♣
+p3:      9♣ 8♠ K♥
+p4:      A♠ 7♣ 10♥ 8♥ 7♥ 10♦
+
+discard: 7♣ J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    A♦ 10♠ Q♠ A♥
+p1:      A♣ 10♣ 8♣
+p2:      Q♣ 8♦ K♣
+p3:      9♣ 8♠ K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦
+
+discard: 10♣ A♣ 7♣ J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    Q♠ A♥
+p1:      A♦ 8♣ 10♠
+p2:      Q♣ 8♦ K♣
+p3:      9♣ 8♠ K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦
+
+discard: Q♣ 10♣ A♣ 7♣ J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    Q♠ A♥
+p1:      A♦ 8♣ 10♠
+p2:      8♦ K♣
+p3:      9♣ 8♠ K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦
+
+discard: 9♣ Q♣ 10♣ A♣ 7♣ J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    Q♠ A♥
+p1:      A♦ 8♣ 10♠
+p2:      8♦ K♣
+p3:      8♠ K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦
+
+discard: 9♣ Q♣ 10♣ A♣ 7♣ J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    A♥
+p1:      A♦ 8♣ 10♠
+p2:      8♦ K♣
+p3:      8♠ K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦ Q♠
+
+discard: 8♣ 9♣ Q♣ 10♣ A♣ 7♣ J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    A♥
+p1:      A♦ 10♠
+p2:      8♦ K♣
+p3:      8♠ K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦ Q♠
+
+discard: 8♠ 8♣ 9♣ Q♣ 10♣ A♣ 7♣ J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    A♥
+p1:      A♦ 10♠
+p2:      8♦ K♣
+p3:      K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦ Q♠
+
+discard: 10♠ 8♠ 8♣ 9♣ Q♣ 10♣ A♣ 7♣ J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    A♥
+p1:      A♦
+p2:      8♦ K♣
+p3:      K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦ Q♠
+
+discard: 10♠ 8♠ 8♣ 9♣ Q♣ 10♣ A♣ 7♣ J♣ K♠ J♠ 7♠ 7♦ 9♦ Q♦ K♦ J♦ Q♥ J♥ 9♠ 9♥
+draw:    
+p1:      A♦
+p2:      A♥ 8♦ K♣
+p3:      K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦ Q♠
+
+discard: 7♠ 10♠
+draw:    A♣ 9♥ Q♥ J♥ 8♠ 7♣ K♠ Q♣ J♣ K♦ 9♦ 9♠ J♦ 7♦ 9♣ J♠ 8♣ 10♣ Q♦
+p1:      A♦
+p2:      A♥ 8♦ K♣
+p3:      K♥
+p4:      A♠ 10♥ 8♥ 7♥ 10♦ Q♠
+
+discard: Q♠ A♠ 7♠ 10♠
+draw:    Q♥ J♥ 8♠ 7♣ K♠ Q♣ J♣ K♦ 9♦ 9♠ J♦ 7♦ 9♣ J♠ 8♣ 10♣ Q♦
+p1:      A♦
+p2:      A♥ 8♦ K♣
+p3:      K♥
+p4:      A♣ 10♥ 8♥ 7♥ 10♦ 9♥
+
+discard: Q♥ Q♠ A♠ 7♠ 10♠
+draw:    J♥ 8♠ 7♣ K♠ Q♣ J♣ K♦ 9♦ 9♠ J♦ 7♦ 9♣ J♠ 8♣ 10♣ Q♦
+p1:      A♦
+p2:      A♥ 8♦ K♣
+p3:      K♥
+p4:      A♣ 10♥ 8♥ 7♥ 10♦ 9♥
+
+discard: J♥ Q♥ Q♠ A♠ 7♠ 10♠
+draw:    8♠ 7♣ K♠ Q♣ J♣ K♦ 9♦ 9♠ J♦ 7♦ 9♣ J♠ 8♣ 10♣ Q♦
+p1:      A♦
+p2:      A♥ 8♦ K♣
+p3:      K♥
+p4:      A♣ 10♥ 8♥ 7♥ 10♦ 9♥
+
+discard: K♥ J♥ Q♥ Q♠ A♠ 7♠ 10♠
+draw:    8♠ 7♣ K♠ Q♣ J♣ K♦ 9♦ 9♠ J♦ 7♦ 9♣ J♠ 8♣ 10♣ Q♦
+p1:      A♦
+p2:      A♥ 8♦ K♣
+p3:      
+p4:      A♣ 10♥ 8♥ 7♥ 10♦ 9♥
+
+p3 wins
+
+playing with seed4
+discard: 8♦
+draw:    K♠ A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      J♦ J♥ 7♠ 10♣ 10♠
+p2:      J♣ J♠ 10♦ Q♥ 10♥
+p3:      K♥ 9♥ Q♠ A♠ Q♣
+p4:      8♥ 9♦ K♦ 9♣ Q♦
+
+discard: J♦ 8♦
+draw:    K♠ A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      J♥ 7♠ 10♣ 10♠
+p2:      J♣ J♠ 10♦ Q♥ 10♥
+p3:      K♥ 9♥ Q♠ A♠ Q♣
+p4:      8♥ 9♦ K♦ 9♣ Q♦
+
+discard: J♣ J♦ 8♦
+draw:    K♠ A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      J♥ 7♠ 10♣ 10♠
+p2:      J♠ 10♦ Q♥ 10♥
+p3:      K♥ 9♥ Q♠ A♠ Q♣
+p4:      8♥ 9♦ K♦ 9♣ Q♦
+
+discard: Q♣ J♣ J♦ 8♦
+draw:    K♠ A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      J♥ 7♠ 10♣ 10♠
+p2:      J♠ 10♦ Q♥ 10♥
+p3:      K♥ 9♥ Q♠ A♠
+p4:      8♥ 9♦ K♦ 9♣ Q♦
+
+discard: 9♣ Q♣ J♣ J♦ 8♦
+draw:    K♠ A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      J♥ 7♠ 10♣ 10♠
+p2:      J♠ 10♦ Q♥ 10♥
+p3:      K♥ 9♥ Q♠ A♠
+p4:      8♥ 9♦ K♦ Q♦
+
+discard: J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    K♠ A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠
+p2:      J♠ 10♦ Q♥ 10♥
+p3:      K♥ 9♥ Q♠ A♠
+p4:      8♥ 9♦ K♦ Q♦
+
+discard: J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    K♠ A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠
+p2:      10♦ Q♥ 10♥
+p3:      K♥ 9♥ Q♠ A♠
+p4:      8♥ 9♦ K♦ Q♦
+
+discard: Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    K♠ A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠
+p2:      10♦ Q♥ 10♥
+p3:      K♥ 9♥ A♠
+p4:      8♥ 9♦ K♦ Q♦
+
+discard: Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    K♠ A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠
+p2:      10♦ Q♥ 10♥
+p3:      K♥ 9♥ A♠
+p4:      8♥ 9♦ K♦
+
+discard: Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠
+p2:      10♦ Q♥ 10♥
+p3:      K♥ 9♥ A♠
+p4:      8♥ 9♦ K♦
+
+discard: 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    A♦ 7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠
+p2:      Q♥ 10♥
+p3:      K♥ 9♥ A♠
+p4:      8♥ 9♦ K♦
+
+discard: 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠
+p2:      Q♥ 10♥
+p3:      A♦ K♥ 9♥ A♠
+p4:      8♥ 9♦ K♦
+
+discard: 9♦ 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    7♥ A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠
+p2:      Q♥ 10♥
+p3:      A♦ K♥ 9♥ A♠
+p4:      8♥ K♦
+
+discard: 9♦ 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    A♣ 8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠ 7♥
+p2:      Q♥ 10♥
+p3:      A♦ K♥ 9♥ A♠
+p4:      8♥ K♦
+
+discard: 9♦ 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠ 7♥
+p2:      A♣ Q♥ 10♥
+p3:      A♦ K♥ 9♥ A♠
+p4:      8♥ K♦
+
+discard: 9♥ 9♦ 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠ 7♥
+p2:      A♣ Q♥ 10♥
+p3:      A♦ K♥ A♠
+p4:      8♥ K♦
+
+discard: 8♥ 9♥ 9♦ 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠ 7♥
+p2:      A♣ Q♥ 10♥
+p3:      A♦ K♥ A♠
+p4:      K♦
+
+discard: Q♥ 8♥ 9♥ 9♦ 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠ 7♥
+p2:      A♣ 10♥
+p3:      A♦ K♥ A♠
+p4:      K♦
+
+discard: K♥ Q♥ 8♥ 9♥ 9♦ 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠ 7♥
+p2:      A♣ 10♥
+p3:      A♦ A♠
+p4:      K♦
+
+discard: K♦ K♥ Q♥ 8♥ 9♥ 9♦ 10♦ Q♦ Q♠ J♠ J♥ 9♣ Q♣ J♣ J♦ 8♦
+draw:    8♠ K♣ 7♦ 8♣ 7♣ 9♠ A♥
+p1:      7♠ 10♣ 10♠ K♠ 7♥
+p2:      A♣ 10♥
+p3:      A♦ A♠
+p4:      
+
+p4 wins
+
+playing with seed5
+discard: 7♥
+draw:    J♠ 10♣ 9♠ K♠ Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 10♦ K♣ 9♣ 7♣
+p2:      10♠ 7♦ 9♦ A♠ Q♣
+p3:      8♥ K♦ J♣ 9♥ 8♠
+p4:      10♥ K♥ J♦ A♦ A♣
+
+discard: 7♣ 7♥
+draw:    J♠ 10♣ 9♠ K♠ Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 10♦ K♣ 9♣
+p2:      10♠ 7♦ 9♦ A♠ Q♣
+p3:      8♥ K♦ J♣ 9♥ 8♠
+p4:      10♥ K♥ J♦ A♦ A♣
+
+discard: 7♦ 7♣ 7♥
+draw:    9♠ K♠ Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 10♦ K♣ 9♣
+p2:      10♠ 9♦ A♠ Q♣ J♠ 10♣
+p3:      8♥ K♦ J♣ 9♥ 8♠
+p4:      10♥ K♥ J♦ A♦ A♣
+
+discard: K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 10♦ K♣ 9♣
+p2:      10♠ 9♦ A♠ Q♣ J♠ 10♣
+p3:      8♥ J♣ 9♥ 8♠ 9♠ K♠
+p4:      10♥ K♥ J♦ A♦ A♣
+
+discard: K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 10♦ K♣ 9♣
+p2:      10♠ 9♦ A♠ Q♣ J♠ 10♣
+p3:      8♥ J♣ 9♥ 8♠ 9♠ K♠
+p4:      10♥ J♦ A♦ A♣
+
+discard: K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 10♦ 9♣
+p2:      10♠ 9♦ A♠ Q♣ J♠ 10♣
+p3:      8♥ J♣ 9♥ 8♠ 9♠ K♠
+p4:      10♥ J♦ A♦ A♣
+
+discard: Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 10♦ 9♣
+p2:      10♠ 9♦ A♠ J♠ 10♣
+p3:      8♥ J♣ 9♥ 8♠ 9♠ K♠
+p4:      10♥ J♦ A♦ A♣
+
+discard: J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 10♦ 9♣
+p2:      10♠ 9♦ A♠ J♠ 10♣
+p3:      8♥ 9♥ 8♠ 9♠ K♠
+p4:      10♥ J♦ A♦ A♣
+
+discard: J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 10♦ 9♣
+p2:      10♠ 9♦ A♠ J♠ 10♣
+p3:      8♥ 9♥ 8♠ 9♠ K♠
+p4:      10♥ A♦ A♣
+
+discard: 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 9♣
+p2:      10♠ 9♦ A♠ J♠ 10♣
+p3:      8♥ 9♥ 8♠ 9♠ K♠
+p4:      10♥ A♦ A♣
+
+discard: 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 9♣
+p2:      9♦ A♠ J♠ 10♣
+p3:      8♥ 9♥ 8♠ 9♠ K♠
+p4:      10♥ A♦ A♣
+
+discard: 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      8♣ 9♣
+p2:      9♦ A♠ J♠ 10♣
+p3:      8♥ 9♥ 9♠ K♠
+p4:      10♥ A♦ A♣
+
+discard: 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      9♣
+p2:      9♦ A♠ J♠ 10♣
+p3:      8♥ 9♥ 9♠ K♠
+p4:      10♥ A♦ A♣
+
+discard: 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♥ J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      9♣
+p2:      9♦ A♠ J♠ 10♣
+p3:      9♥ 9♠ K♠
+p4:      10♥ A♦ A♣
+
+discard: Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      9♣
+p2:      9♦ A♠ J♠ 10♣
+p3:      9♥ 9♠ K♠
+p4:      10♥ A♦ A♣
+
+discard: J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      9♣
+p2:      9♦ A♠ 10♣
+p3:      9♥ 9♠ K♠
+p4:      10♥ A♦ A♣
+
+discard: 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    J♥ 8♦ Q♠ Q♦ 7♠ A♥
+p1:      9♣
+p2:      9♦ A♠ 10♣
+p3:      9♥ K♠
+p4:      10♥ A♦ A♣
+
+discard: J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    8♦ Q♠ Q♦ 7♠ A♥
+p1:      9♣
+p2:      9♦ A♠ 10♣
+p3:      9♥ K♠
+p4:      10♥ A♦ A♣
+
+discard: J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♠ Q♦ 7♠ A♥
+p1:      9♣ 8♦
+p2:      9♦ A♠ 10♣
+p3:      9♥ K♠
+p4:      10♥ A♦ A♣
+
+discard: J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♦ 7♠ A♥
+p1:      9♣ 8♦
+p2:      9♦ A♠ 10♣ Q♠
+p3:      9♥ K♠
+p4:      10♥ A♦ A♣
+
+discard: 9♥ J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♦ 7♠ A♥
+p1:      9♣ 8♦
+p2:      9♦ A♠ 10♣ Q♠
+p3:      K♠
+p4:      10♥ A♦ A♣
+
+discard: 10♥ 9♥ J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    Q♦ 7♠ A♥
+p1:      9♣ 8♦
+p2:      9♦ A♠ 10♣ Q♠
+p3:      K♠
+p4:      A♦ A♣
+
+discard: 10♥ 9♥ J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    7♠ A♥
+p1:      9♣ 8♦ Q♦
+p2:      9♦ A♠ 10♣ Q♠
+p3:      K♠
+p4:      A♦ A♣
+
+discard: 10♣ 10♥ 9♥ J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    7♠ A♥
+p1:      9♣ 8♦ Q♦
+p2:      9♦ A♠ Q♠
+p3:      K♠
+p4:      A♦ A♣
+
+discard: 10♣ 10♥ 9♥ J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    A♥
+p1:      9♣ 8♦ Q♦
+p2:      9♦ A♠ Q♠
+p3:      K♠ 7♠
+p4:      A♦ A♣
+
+discard: 10♣ 10♥ 9♥ J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    
+p1:      9♣ 8♦ Q♦
+p2:      9♦ A♠ Q♠
+p3:      K♠ 7♠
+p4:      A♥ A♦ A♣
+
+discard: 9♣ 10♣ 10♥ 9♥ J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    
+p1:      8♦ Q♦
+p2:      9♦ A♠ Q♠
+p3:      K♠ 7♠
+p4:      A♥ A♦ A♣
+
+discard: 9♦ 9♣ 10♣ 10♥ 9♥ J♥ 9♠ J♠ Q♥ 8♥ 8♣ 8♠ 10♠ 10♦ J♦ J♣ Q♣ K♣ K♥ K♦ 7♦ 7♣ 7♥
+draw:    
+p1:      8♦ Q♦
+p2:      A♠ Q♠
+p3:      K♠ 7♠
+p4:      A♥ A♦ A♣
+
+discard: 9♦
+draw:    10♠ Q♣ K♣ 7♦ 8♣ 9♥ 9♠ 10♦ 9♣ J♠ 7♣ J♣ K♦ 8♥ J♥ 10♥ J♦ Q♥ 10♣ K♥ 8♠
+p1:      8♦ Q♦
+p2:      A♠ Q♠
+p3:      K♠ 7♠ 7♥
+p4:      A♥ A♦ A♣
+
+discard: 9♦
+draw:    Q♣ K♣ 7♦ 8♣ 9♥ 9♠ 10♦ 9♣ J♠ 7♣ J♣ K♦ 8♥ J♥ 10♥ J♦ Q♥ 10♣ K♥ 8♠
+p1:      8♦ Q♦
+p2:      A♠ Q♠
+p3:      K♠ 7♠ 7♥
+p4:      A♥ A♦ A♣ 10♠
+
+discard: 8♦ 9♦
+draw:    Q♣ K♣ 7♦ 8♣ 9♥ 9♠ 10♦ 9♣ J♠ 7♣ J♣ K♦ 8♥ J♥ 10♥ J♦ Q♥ 10♣ K♥ 8♠
+p1:      Q♦
+p2:      A♠ Q♠
+p3:      K♠ 7♠ 7♥
+p4:      A♥ A♦ A♣ 10♠
+
+discard: 8♦ 9♦
+draw:    K♣ 7♦ 8♣ 9♥ 9♠ 10♦ 9♣ J♠ 7♣ J♣ K♦ 8♥ J♥ 10♥ J♦ Q♥ 10♣ K♥ 8♠
+p1:      Q♦
+p2:      A♠ Q♠
+p3:      K♠ 7♠ 7♥ Q♣
+p4:      A♥ A♦ A♣ 10♠
+
+discard: 8♦ 9♦
+draw:    7♦ 8♣ 9♥ 9♠ 10♦ 9♣ J♠ 7♣ J♣ K♦ 8♥ J♥ 10♥ J♦ Q♥ 10♣ K♥ 8♠
+p1:      Q♦
+p2:      A♠ Q♠
+p3:      K♠ 7♠ 7♥ Q♣
+p4:      A♥ A♦ A♣ 10♠ K♣
+
+discard: Q♦ 8♦ 9♦
+draw:    7♦ 8♣ 9♥ 9♠ 10♦ 9♣ J♠ 7♣ J♣ K♦ 8♥ J♥ 10♥ J♦ Q♥ 10♣ K♥ 8♠
 p1:      
-p2:      10♦ A♦
-p3:      7♣ 9♠ 9♣ 9♦
-p4:      8♠ K♠ A♥ A♠ 7♠
+p2:      A♠ Q♠
+p3:      K♠ 7♠ 7♥ Q♣
+p4:      A♥ A♦ A♣ 10♠ K♣
 
 p1 wins
+
+playing with seed6
+discard: A♣
+draw:    9♠ 10♥ 10♦ J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      7♥ J♥ 8♦ J♣ 10♣
+p2:      J♠ Q♣ 8♣ 9♥ K♣
+p3:      Q♠ 7♣ A♦ 7♦ 8♠
+p4:      K♦ K♠ Q♥ 10♠ K♥
+
+discard: J♥ A♣
+draw:    9♠ 10♥ 10♦ J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      7♥ 8♦ J♣ 10♣
+p2:      J♠ Q♣ 8♣ 9♥ K♣
+p3:      Q♠ 7♣ A♦ 7♦ 8♠
+p4:      K♦ K♠ Q♥ 10♠ K♥
+
+discard: J♠ J♥ A♣
+draw:    9♠ 10♥ 10♦ J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      7♥ 8♦ J♣ 10♣
+p2:      Q♣ 8♣ 9♥ K♣
+p3:      Q♠ 7♣ A♦ 7♦ 8♠
+p4:      K♦ K♠ Q♥ 10♠ K♥
+
+discard: Q♠ J♠ J♥ A♣
+draw:    9♠ 10♥ 10♦ J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      7♥ 8♦ J♣ 10♣
+p2:      Q♣ 8♣ 9♥ K♣
+p3:      7♣ A♦ 7♦ 8♠
+p4:      K♦ K♠ Q♥ 10♠ K♥
+
+discard: K♠ Q♠ J♠ J♥ A♣
+draw:    9♠ 10♥ 10♦ J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      7♥ 8♦ J♣ 10♣
+p2:      Q♣ 8♣ 9♥ K♣
+p3:      7♣ A♦ 7♦ 8♠
+p4:      K♦ Q♥ 10♠ K♥
+
+discard: J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    9♠ 10♥ 10♦ J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      7♥ 8♦ 10♣
+p2:      Q♣ 8♣ 9♥ K♣
+p3:      7♣ A♦ 7♦ 8♠
+p4:      K♦ Q♥ 10♠ K♥
+
+discard: Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    9♠ 10♥ 10♦ J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      7♥ 8♦ 10♣
+p2:      8♣ 9♥ K♣
+p3:      7♣ A♦ 7♦ 8♠
+p4:      K♦ Q♥ 10♠ K♥
+
+discard: 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    9♠ 10♥ 10♦ J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      7♥ 8♦ 10♣
+p2:      8♣ 9♥ K♣
+p3:      A♦ 7♦ 8♠
+p4:      K♦ Q♥ 10♠ K♥
+
+discard: 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      7♥ 8♦ 10♣
+p2:      8♣ 9♥ K♣
+p3:      A♦ 7♦ 8♠
+p4:      K♦ Q♥ 10♠ K♥ 9♠ 10♥ 10♦
+
+discard: 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    J♦ 7♠ A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      8♦ 10♣
+p2:      8♣ 9♥ K♣
+p3:      A♦ 7♦ 8♠
+p4:      K♦ Q♥ 10♠ K♥ 9♠ 10♥ 10♦
+
+discard: 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    A♠ 9♦ 9♣ 8♥ Q♦ A♥
+p1:      8♦ 10♣
+p2:      8♣ K♣ J♦ 7♠
+p3:      A♦ 7♦ 8♠
+p4:      K♦ Q♥ 10♠ K♥ 9♠ 10♥ 10♦
+
+discard: 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    9♦ 9♣ 8♥ Q♦ A♥
+p1:      8♦ 10♣
+p2:      8♣ K♣ J♦ 7♠
+p3:      A♠ A♦ 7♦ 8♠
+p4:      K♦ Q♥ 10♠ K♥ 9♠ 10♥ 10♦
+
+discard: Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    9♦ 9♣ 8♥ Q♦ A♥
+p1:      8♦ 10♣
+p2:      8♣ K♣ J♦ 7♠
+p3:      A♠ A♦ 7♦ 8♠
+p4:      K♦ 10♠ K♥ 9♠ 10♥ 10♦
+
+discard: Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    9♣ 8♥ Q♦ A♥
+p1:      8♦ 10♣ 9♦
+p2:      8♣ K♣ J♦ 7♠
+p3:      A♠ A♦ 7♦ 8♠
+p4:      K♦ 10♠ K♥ 9♠ 10♥ 10♦
+
+discard: J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    9♣ 8♥ Q♦ A♥
+p1:      8♦ 10♣ 9♦
+p2:      8♣ K♣ 7♠
+p3:      A♠ A♦ 7♦ 8♠
+p4:      K♦ 10♠ K♥ 9♠ 10♥ 10♦
+
+discard: 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    9♣ 8♥ Q♦ A♥
+p1:      8♦ 10♣ 9♦
+p2:      8♣ K♣ 7♠
+p3:      A♠ 8♠
+p4:      K♦ 10♠ K♥ 9♠ 10♥ 10♦
+
+discard: K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    Q♦ A♥
+p1:      8♦ 10♣ 9♦
+p2:      8♣ K♣ 7♠
+p3:      A♠ 8♠
+p4:      10♠ K♥ 9♠ 10♥ 10♦ 9♣ 8♥
+
+discard: 8♦ K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    Q♦ A♥
+p1:      10♣ 9♦
+p2:      8♣ K♣ 7♠
+p3:      A♠ 8♠
+p4:      10♠ K♥ 9♠ 10♥ 10♦ 9♣ 8♥
+
+discard: 8♠ 8♦ K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    Q♦ A♥
+p1:      10♣ 9♦
+p2:      8♣ K♣ 7♠
+p3:      A♠
+p4:      10♠ K♥ 9♠ 10♥ 10♦ 9♣ 8♥
+
+discard: 8♠ 8♦ K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    A♥
+p1:      10♣ 9♦ Q♦
+p2:      8♣ K♣ 7♠
+p3:      A♠
+p4:      10♠ K♥ 9♠ 10♥ 10♦ 9♣ 8♥
+
+discard: 8♣ 8♠ 8♦ K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    A♥
+p1:      10♣ 9♦ Q♦
+p2:      K♣ 7♠
+p3:      A♠
+p4:      10♠ K♥ 9♠ 10♥ 10♦ 9♣ 8♥
+
+discard: 9♣ 8♣ 8♠ 8♦ K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    A♥
+p1:      10♣ 9♦ Q♦
+p2:      K♣ 7♠
+p3:      A♠
+p4:      10♠ K♥ 9♠ 10♥ 10♦ 8♥
+
+discard: 10♣ 9♣ 8♣ 8♠ 8♦ K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    A♥
+p1:      9♦ Q♦
+p2:      K♣ 7♠
+p3:      A♠
+p4:      10♠ K♥ 9♠ 10♥ 10♦ 8♥
+
+discard: K♣ 10♣ 9♣ 8♣ 8♠ 8♦ K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    A♥
+p1:      9♦ Q♦
+p2:      7♠
+p3:      A♠
+p4:      10♠ K♥ 9♠ 10♥ 10♦ 8♥
+
+discard: K♣ 10♣ 9♣ 8♣ 8♠ 8♦ K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    
+p1:      9♦ Q♦
+p2:      7♠
+p3:      A♥ A♠
+p4:      10♠ K♥ 9♠ 10♥ 10♦ 8♥
+
+discard: K♥ K♣ 10♣ 9♣ 8♣ 8♠ 8♦ K♦ 7♦ A♦ J♦ Q♥ 9♥ 7♥ 7♣ Q♣ J♣ K♠ Q♠ J♠ J♥ A♣
+draw:    
+p1:      9♦ Q♦
+p2:      7♠
+p3:      A♥ A♠
+p4:      10♠ 9♠ 10♥ 10♦ 8♥
+
+discard: Q♥ K♥
+draw:    8♦ 8♠ K♦ J♦ 7♦ J♣ A♣ Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      9♦ Q♦
+p2:      7♠
+p3:      A♥ A♠
+p4:      10♠ 9♠ 10♥ 10♦ 8♥
+
+discard: Q♥ K♥
+draw:    8♠ K♦ J♦ 7♦ J♣ A♣ Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      9♦ Q♦
+p2:      7♠ 8♦
+p3:      A♥ A♠
+p4:      10♠ 9♠ 10♥ 10♦ 8♥
+
+discard: Q♥ K♥
+draw:    K♦ J♦ 7♦ J♣ A♣ Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      9♦ Q♦
+p2:      7♠ 8♦
+p3:      A♥ A♠ 8♠
+p4:      10♠ 9♠ 10♥ 10♦ 8♥
+
+discard: 10♥ Q♥ K♥
+draw:    K♦ J♦ 7♦ J♣ A♣ Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      9♦ Q♦
+p2:      7♠ 8♦
+p3:      A♥ A♠ 8♠
+p4:      10♠ 9♠ 10♦ 8♥
+
+discard: 10♥ Q♥ K♥
+draw:    J♦ 7♦ J♣ A♣ Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      9♦ Q♦ K♦
+p2:      7♠ 8♦
+p3:      A♥ A♠ 8♠
+p4:      10♠ 9♠ 10♦ 8♥
+
+discard: J♦ 10♥ Q♥ K♥
+draw:    7♦ J♣ A♣ Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      9♦ Q♦ K♦
+p2:      7♠ 8♦
+p3:      A♥ A♠ 8♠
+p4:      10♠ 9♠ 10♦ 8♥
+
+discard: 7♦ J♦ 10♥ Q♥ K♥
+draw:    J♣ A♣ Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      9♦ Q♦ K♦
+p2:      7♠ 8♦
+p3:      A♥ A♠ 8♠
+p4:      10♠ 9♠ 10♦ 8♥
+
+discard: 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      9♦ Q♦ K♦
+p2:      7♠ 8♦
+p3:      A♥ A♠ 8♠
+p4:      A♣ 10♠ 9♠ 8♥ J♣
+
+discard: 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦
+p2:      7♠ 8♦
+p3:      A♥ A♠ 8♠
+p4:      A♣ 10♠ 9♠ 8♥ J♣
+
+discard: 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦
+p2:      7♠
+p3:      A♥ A♠ 8♠
+p4:      A♣ 10♠ 9♠ 8♥ J♣
+
+discard: 8♥ 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    Q♣ 10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦
+p2:      7♠
+p3:      A♥ A♠ 8♠
+p4:      A♣ 10♠ 9♠ J♣
+
+discard: 8♥ 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦
+p2:      7♠ Q♣
+p3:      A♥ A♠ 8♠
+p4:      A♣ 10♠ 9♠ J♣
+
+discard: 8♠ 8♥ 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    10♣ K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦
+p2:      7♠ Q♣
+p3:      A♥ A♠
+p4:      A♣ 10♠ 9♠ J♣
+
+discard: 8♠ 8♥ 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦ 10♣
+p2:      7♠ Q♣
+p3:      A♥ A♠
+p4:      A♣ 10♠ 9♠ J♣
+
+discard: 7♠ 8♠ 8♥ 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    K♣ J♥ K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦ 10♣
+p2:      Q♣
+p3:      A♥ A♠
+p4:      A♣ 10♠ 9♠ J♣
+
+discard: J♥ 7♠ 8♠ 8♥ 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦ 10♣
+p2:      Q♣
+p3:      A♥ A♠ K♣
+p4:      A♣ 10♠ 9♠ J♣
+
+discard: J♣ J♥ 7♠ 8♠ 8♥ 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦ 10♣
+p2:      Q♣
+p3:      A♥ A♠ K♣
+p4:      A♣ 10♠ 9♠
+
+discard: 10♣ J♣ J♥ 7♠ 8♠ 8♥ 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦
+p2:      Q♣
+p3:      A♥ A♠ K♣
+p4:      A♣ 10♠ 9♠
+
+discard: Q♣ 10♣ J♣ J♥ 7♠ 8♠ 8♥ 8♦ 9♦ 10♦ 7♦ J♦ 10♥ Q♥ K♥
+draw:    K♠ 9♣ 7♥ Q♠ A♦ 7♣ 9♥ 8♣ J♠
+p1:      Q♦ K♦
+p2:      
+p3:      A♥ A♠ K♣
+p4:      A♣ 10♠ 9♠
+
+p2 wins
