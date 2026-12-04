@@ -1,5 +1,4 @@
 "use @hop/hiphop"
-"use hopscript"
 
 import { ReactiveMachine } from "@hop/hiphop";
 
