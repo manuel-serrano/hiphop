@@ -1,0 +1,4 @@
+safe[0]: ok
+safe[1]: ok
+safe[2]: ok
+unsafe[0]: instantaneous loop
