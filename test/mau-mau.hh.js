@@ -140,30 +140,42 @@ function computePlay(origDiscardPile, origDrawPile, origHand) {
     drawCard();
     drawCard();
   }
-  while (true) {
-    for (const card of hand) {
-      if (card.value === discardPile[0].value
-	  || card.suit === discardPile[0].suit
-	  || card.value === "J") {
-	if (card.value === "A") {
-	  for (const secondCard of hand) {
-	    if (secondCard.suit === card.suit &&
-		secondCard.value !== "A") {
-	      return { discardPile: [secondCard,card].concat(discardPile),
-		       drawPile: drawPile,
-		       hand: hand.filter(item => item !== card)
-		                 .filter(item => item !== secondCard) };
-	    }
-	  }
-	} else {
-	  return { discardPile: [card].concat(discardPile),
-		   drawPile: drawPile,
-		   hand: hand.filter(item => item !== card) };
+  for (const card of hand) {
+    const cardsToPlay = canPlay(card, hand, discardPile[0])
+    if (cardsToPlay) {
+      return { discardPile: cardsToPlay.concat(discardPile),
+	       drawPile: drawPile,
+	       hand: hand.filter(item => !cardsToPlay.includes(item)) };
+    }
+  }
+  drawCard();
+  const cardsToPlay2 = canPlay(hand[0], hand, discardPile[0]);
+  if (cardsToPlay2) {
+    return { discardPile: cardsToPlay2.concat(discardPile),
+	     drawPile: drawPile,
+	     hand: hand.filter(item => !cardsToPlay2.includes(item)) };
+  }
+  return { discardPile : discardPile,
+	   drawPile : drawPile,
+	   hand: hand };
+}
+
+function canPlay(card, hand, discardTop) {
+  if (card.value === discardTop.value
+      || card.suit === discardTop.suit
+      || card.value === "J") {
+    if (card.value === "A") {
+      for (const secondCard of hand) {
+	if (secondCard.suit === card.suit &&
+	    secondCard.value !== "A") {
+	  return [secondCard, card];
 	}
       }
+    } else {
+      return [card];
     }
-    drawCard();
   }
+  return false;
 }
 
 function makeRandom(seed) {
