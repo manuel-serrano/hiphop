@@ -4,7 +4,7 @@
 #*    -------------------------------------------------------------    */
 #*    Author      :  Manuel Serrano                                    */
 #*    Creation    :  Fri Jan 20 14:35:57 2006                          */
-#*    Last change :  Thu Jul 16 08:27:12 2026 (serrano)                */
+#*    Last change :  Fri Dec  4 11:29:21 2026 (serrano)                */
 #*    Copyright   :  2006-26 Manuel Serrano                            */
 #*    -------------------------------------------------------------    */
 #*    Generic Makefile to build Hop weblets.                           */
@@ -105,7 +105,6 @@ npm-hiphop:
 	chmod a+rx npm/$(HIPHOPNPMDIR)/bin/hhc.mjs
 	cp tools/nets2dot.mjs npm/$(HIPHOPNPMDIR)/bin/nets2dot.mjs
 	chmod a+rx npm/$(HIPHOPNPMDIR)/bin/nets2dot.mjs
-	(cd npm/$(HIPHOPNPMDIR); $(HOPJS) -g etc/configure.js package.json lib/config.js.in lib/config.js && $(HOPJS) -g etc/buildmodules.js)
 	(cd npm; tar --exclude="*.so" -zcf $(HIPHOPNPMDIR).tgz $(HIPHOPNPMDIR))
 
 npm-hiphop-tutorial-async:
