@@ -153,7 +153,7 @@ let step_count = 0;
 function makeMachine(capacity) {
   step_count = 0;
   const m = new hh.ReactiveMachine(Ring(capacity), 
-				   {name : `ring-buffer-${capacity}`});
+				   {name : `ring-buffer-${capacity}`, uncycle: false});
   m.outbuf = "new machine, capacity = " + capacity + "\n";
   m.ring_buffer_capacity=capacity;
   return m;
