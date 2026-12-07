@@ -3,8 +3,8 @@
 /*    -------------------------------------------------------------    */
 /*    Author      :  Manuel Serrano                                    */
 /*    Creation    :  Tue Nov 21 07:42:24 2023                          */
-/*    Last change :  Fri Dec 19 09:50:09 2025 (serrano)                */
-/*    Copyright   :  2023-25 Manuel Serrano                            */
+/*    Last change :  Tue Nov 10 14:16:13 2026 (serrano)                */
+/*    Copyright   :  2023-26 Manuel Serrano                            */
 /*    -------------------------------------------------------------    */
 /*    Testing driver.                                                  */
 /*=====================================================================*/
@@ -98,28 +98,66 @@ async function main(argv) {
    }
 
    let args = "";
-   let idx = argv.indexOf("reincarnation");
-   
-   if (idx > 0) {
-      hiphop.ReactiveMachine.setConfiguration({ LoopUnroll: false, Reincarnation: true });
+   let idx;
+
+   idx = argv.indexOf("unroll");
+   if (idx >= 0) {
+      hiphop.ReactiveMachine.setConfiguration({ Reincarnation: false, ReincarnationTrap: false });
       argv.splice(idx, 1);
-      args += " reincarnation";
+      args += " unroll";
    }
+
+   idx = argv.indexOf("uncycle");
+   if (idx >= 0) {
+      hiphop.ReactiveMachine.setConfiguration({ Uncycle: true });
+      argv.splice(idx, 1);
+      args += " uncycle";
+   }
+
+   idx = argv.indexOf("uncyclesat");
+   if (idx >= 0) {
+      hiphop.ReactiveMachine.setConfiguration({ UncycleSat: true });
+      argv.splice(idx, 1);
+      args += " uncyclesat";
+   }
+
+   idx = argv.indexOf("nonative");
+   if (idx >= 0) {
+      hiphop.ReactiveMachine.setConfiguration({ Native: false });
+      argv.splice(idx, 1);
+      args += " nonative";
+   }
+
+   idx = argv.indexOf("unrolltrap");
+   if (idx >= 0) {
+      hiphop.ReactiveMachine.setConfiguration({ Reincarnation: true, ReincarnationTrap: false });
+      argv.splice(idx, 1);
+      args += " unrolltrap";
+   }
+   
    idx = argv.indexOf("old");
-   if (idx > 0) {
-      hiphop.ReactiveMachine.setConfiguration({ Compiler: "old", Reincarnation: true });
+   if (idx >= 0) {
+      hiphop.ReactiveMachine.setConfiguration({ Compiler: "old", Reincarnation: false });
       argv.splice(idx, 1);
       args += " old";
    }
+   
    idx = argv.indexOf("int");
-   if (idx > 0) {
-      hiphop.ReactiveMachine.setConfiguration({ Compiler: "int" });
+   if (idx >= 0) {
+      hiphop.ReactiveMachine.setConfiguration({ Compiler: "int", Reincarnation: false });
       argv.splice(idx, 1);
       args += " int";
    }
+   
+   idx = argv.indexOf("new");
+   if (idx >= 0) {
+      hiphop.ReactiveMachine.setConfiguration({ Compiler: "new" });
+      argv.splice(idx, 1);
+      args += " new";
+   }
 
    idx = argv.indexOf("--");
-   if (idx > 0) {
+   if (idx >= 0) {
       tests = argv.slice(idx + 1);
    }
 
@@ -135,6 +173,8 @@ async function main(argv) {
    globalThis.describe("ALL.test.js" + args, () => {
       tests.forEach(async f => test(f));
    });
+
+   return true;
 }
 
 /*---------------------------------------------------------------------*/

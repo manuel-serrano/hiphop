@@ -3,13 +3,13 @@
 /*    -------------------------------------------------------------    */
 /*    Author      :  robby findler & manuel serrano                    */
 /*    Creation    :  Tue May 27 14:05:43 2025                          */
-/*    Last change :  Thu Feb  5 08:43:59 2026 (serrano)                */
+/*    Last change :  Thu Nov 26 11:43:19 2026 (serrano)                */
 /*    Copyright   :  2025-26 robby findler & manuel serrano            */
 /*    -------------------------------------------------------------    */
 /*    HipHop Random Testing entry point.                               */
 /*=====================================================================*/
 import { Prop } from "./prop.mjs";
-import { gen, gensym, genreactsigs } from "./gen.mjs";
+import { gen, gensym } from "./gen.mjs";
 import { shrinkA, shrinkB } from "./shrink.mjs";
 import { jsonToAst } from "./json.mjs";
 import { jsonToHiphop } from "./hiphop.mjs";
@@ -19,27 +19,27 @@ import { ITERATIONS, SYSTEMS, VERBOSE } from "./config.mjs";
 import * as hh from "./hiphop.mjs";
 import * as racket from "./racket.mjs";
 import * as esterel from "./esterel.mjs";
+import * as rocq from "./rocq.mjs";
 
 /*---------------------------------------------------------------------*/
 /*    prop ...                                                         */
 /*---------------------------------------------------------------------*/
 export const prop = new Prop(
-   { name: "default", ctor: (prg => new hh.ReactiveMachine(prg, { name: "default", native: undefined })), config: { maxLoop: 3, maxSize: 10 } },
-   { name: "nosweep", ctor: (prg => new hh.ReactiveMachine(prg, { name: "nosweep", native: false, sweep: 0 })), config: { maxLoop: 3, maxSize: 10 } },
-   { name: "nonative", ctor: (prg => new hh.ReactiveMachine(prg, { name: "nonative", native: false })), config: { maxLoop: 3, maxSize: 10 } },
+   { name: "hiphop", ctor: (prg => new hh.ReactiveMachine(prg, { name: "hiphop", native: undefined })) },
+   { name: "loopunroll", ctor: (prg => new hh.ReactiveMachine(prg, { name: "loopUnroll", native: undefined, reincarnation: false })) },
+   { name: "trapunroll", ctor: (prg => new hh.ReactiveMachine(prg, { name: "trapUnroll", native: undefined, reincarnationTrap: false })) },
+   { name: "int", ctor: (prg => new hh.ReactiveMachine(prg, { name: "int", native: undefined, compiler: "int", reincarnation: false })), config: { maxLoop: 3, maxSize: 10 } },
+   { name: "nosweep", ctor: (prg => new hh.ReactiveMachine(prg, { name: "nosweep", native: false, sweep: 0 })) },
+   { name: "nonative", ctor: (prg => new hh.ReactiveMachine(prg, { name: "nonative", native: false })) },
+   { name: "uncycle", ctor: (prg => new hh.ReactiveMachine(prg, { name: "uncycle", uncycle: true })), config: { maxSize: 12 } },
+   { name: "bitencoding", ctor: (prg => new hh.ReactiveMachine(prg, { name: "bitencoding", native: true, uncycle: true, bitEncoding: true })) },
+   { name: "uncyclesat", ctor: (prg => new hh.ReactiveMachine(prg, { name: "uncyclesat", uncycleSat: true })), config: { maxSize: 12 } },
    { name: "racket", ctor: (prg => new racket.ReactiveMachine(prg, { name: "racket" })), config: { expr: 0, pre: 0 } },
-   { name: "esterel", ctor: (prg => new esterel.ReactiveMachine(prg, { name: "esterel" })), config: { pre: 0 } },
    { name: "redex", ctor: (prg => new racket.ReactiveMachine(prg, { name: "redex", "backend": "redex" })), config: { expr: 0, present: 1, pre: 0, stdlib: 0, maxSize: 5  } },
-   { name: "reincarnation", ctor: (prg => new hh.ReactiveMachine(prg, { name: "reincarnation", loopUnroll: false, reincarnation: true, native: false })) }
-/*    M("default") && (prg => new hh.ReactiveMachine(prg, { name: "default", native: "no", randomTesting: { maxLoop: 3 }))), */
-/*    M("forkorkill") && (prg => new hh.ReactiveMachine(prg, { name: "forkorkill", forkOrKill: true })), */
-/*    M("no-loopunroll") && (prg => new hh.ReactiveMachine(prg, { name: "no-loopunroll", loopUnroll: false })), */
-/*    M("native") && (prg => new hh.ReactiveMachine(prg, { name: "native", native: "try" })), */
-/*    M("forcenative") && (prg => new hh.ReactiveMachine(prg, { name: "native", native: "force" })), */
-/*    M("no-unreachable") && (prg => new hh.ReactiveMachine(prg, { name: "no-unreachable", unreachable: false })), */
-/*    M("colin") && (prg => new hh.ReactiveMachine(prg, { name: "colin", compiler: "int" })), */
-/*    M("colin-no-sweep") && (prg => new hh.ReactiveMachine(prg, { name: "colin-no-sweep", compiler: "int", sweep: 0 })), */
-   /*    M("colin-sweep-wire") && (prg => new hh.ReactiveMachine(prg, { name: "colin-no-sweep", compiler: "int", sweep: -1 })), */
+   { name: "esterel", ctor: (prg => new esterel.ReactiveMachine(prg, { name: "esterel" })), config: { pre: 0 } },
+   { name: "rocq", ctor: (prg => new rocq.ReactiveMachine(prg, { name: "rocq" })), config: { pre: 0, expr: 0, maxLoop: 3, maxSignals: 5, maxSize: 8 } },
+   { name: "rocq-constructive", ctor: (prg => new rocq.ReactiveMachine(prg, { name: "rocq", semantics: "constructive" })), config: { pre: 0, expr: 0, maxLoop: 3, maxSignals: 5, maxSize: 8, localSignalsVisible: false } },
+   { name: "rocq-state", ctor: (prg => new rocq.ReactiveMachine(prg, { name: "rocq", semantics: "state" })), config: { pre: 0, expr: 0, maxLoop: 3, maxSignals: 5, maxSize: 8, localSignalsVisible: false } }
 );
 
 /*---------------------------------------------------------------------*/
@@ -48,11 +48,11 @@ export const prop = new Prop(
 function shrinkBugInConf(conf, res, prop) {
 
    function shrinker(shrink, conf, res, margin) {
-      const confs = shrink(conf, prop);
+      let confs = shrink(conf, prop);
       writeFileSync(2, "!");
 
       if (confs.length === 0) {
-	 return { conf, res,  margin };
+	 return { status: "stop", value: { conf, res,  margin } };
       } else {
 	 if (VERBOSE) {
 	    console.error("  |" + margin + "confs.length:", confs.length);
@@ -60,21 +60,26 @@ function shrinkBugInConf(conf, res, prop) {
       
 	 for (let i = 0; i < confs.length; i++) {
 	    try {
-	       const r = prop.run(confs[i]);
-	       writeFileSync(2, ".");
+	       const r = prop.run(confs[i], false);
+	       writeFileSync(2, "~");
 
 	       if (VERBOSE >= 1) {
 		  console.error("  |" + margin + " +-", r.status, r.reason);
-		  if (VERBOSE >= 4) {
+		  if (VERBOSE >= 2) {
 		     console.error(jsonToHiphop(confs[i].prog.tojson()));
 		  }
 	       }
 	       if (r.status === "failure") {
 		  // we still have an error, shrink more
-		  return shrinker(shrink, confs[i], r, margin + " ");
+                  // flush the current confs to avoid heap growth
+                  return {
+                     status: "keep",
+                     value: { conf: confs[i], res: r, margin: margin + " " }
+                  };
+		  //return shrinker(shrink, confs[i], r, margin + " ");
 	       }
 	    } catch(e) {
-	       // an error occured, ignore that program
+	       // an error occurred, ignore that program
 	       if (VERBOSE >= 1) {
 		  console.error("shrinker E=", e);
 	       }
@@ -86,15 +91,29 @@ function shrinkBugInConf(conf, res, prop) {
 	    console.error("  |" + margin + " #- ending shrink with", res.status, res.reason);
 	 }
 	 
-	 return { conf, res, margin };
+	 return { status: "stop", value: { conf, res, margin } };
       }
    }
 
+   // run the shrinker in empty stack
+   function shrinkRec(shrink, conf, res, margin) {
+      while (true) {
+         const { status, value } = shrinker(shrink, conf, res, margin);
+         if (status !== "keep") {
+            return value;
+         } else {
+            conf = value.conf;
+            res = value.res;
+            margin = value.margin;
+         }
+      }
+   }
+   
    writeFileSync(2, " \\ shrinking ");
 
    try {
-      const a = shrinker(shrinkA, conf, res, "  ");
-      return shrinker(shrinkB, a.conf, a.res, a.margin);
+      const a = shrinkRec(shrinkA, conf, res, "  ");
+      return shrinkRec(shrinkB, a.conf, a.res, a.margin);
    } catch(e) {
       console.error("*** SHRINK ERROR:", e.toString());
       throw e;
@@ -144,16 +163,17 @@ function findBugInConf(conf, prop) {
 /*---------------------------------------------------------------------*/
 function findBugInGen(prop, iterCount) {
    for (let i = iterCount; i != 0; i--) {
-      writePadding(iterCount - i);
-
       const conf = gen(prop);
       const bug = findBugInConf(conf, prop);
 
+      let sym=".";
       switch (bug?.status) {
-	 case "reject": iterCount++; break;
+	 case "reject": iterCount++; sym="r"; break;
+	 case "gaveup": sym="g"; break;
 	 case "failure": return bug;
 	 case "error": return bug;
       }
+      writePadding(iterCount - i, sym);
    }
    
    return false;
@@ -162,7 +182,15 @@ function findBugInGen(prop, iterCount) {
 /*---------------------------------------------------------------------*/
 /*    pad ...                                                          */
 /*---------------------------------------------------------------------*/
-const pad = ["", " ", "  ", "   ", "    "];
+const pad = ["",
+             " ",
+             "  ",
+             "   ",
+             "    ",
+             "     ",
+             "      ",
+             "       ",
+             "        "];
 
 /*---------------------------------------------------------------------*/
 /*    padding ...                                                      */
@@ -175,11 +203,11 @@ function padding(n, l) {
 /*---------------------------------------------------------------------*/
 /*    writePadding ...                                                 */
 /*---------------------------------------------------------------------*/
-function writePadding(i) {
-   if (i % 72 === 0) {
-      writeFileSync(1, "\n" + padding(i, 5) + " ");
+function writePadding(i, sym) {
+   if (i % 70 === 0) {
+      writeFileSync(1, "\n" + padding(i, 9) + " ");
    }
-   writeFileSync(1, ".");
+   writeFileSync(1, sym);
 }
 
 /*---------------------------------------------------------------------*/
@@ -267,10 +295,10 @@ async function main(argv) {
 	 dumpBug(dir, bug);
       }
    } else if (existsSync(argv[2])) {
-      const dir = mkDirname(`out/${bug.machines.map(m => m.name).join("-")}`);
-      const jsonfile = dir + "/bug.hh.json";
       const conf = parseSrcFile(argv[2]);
       const bug = findBugInConf(conf, prop);
+      const dir = mkDirname(`out/${bug.machines.map(m => m.name()).join("-")}`);
+      const jsonfile = dir + "/bug.hh.json";
 
       mkdirSync(dir, { recursive: true });
       
@@ -285,7 +313,7 @@ async function main(argv) {
 	 console.log("");
       });
       
-      if (!existsSync(jsonfile)) {
+      if (!existsSync(jsonfile) && bug.shrink) {
 	 console.log("see ${jsonfile}");
 	 outJson(jsonfile, bug.shrink);
       }

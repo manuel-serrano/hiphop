@@ -23,4 +23,7 @@ consoleLog("--------------- ", mach.age());
 mach.react();
 consoleLog("--------------- ", mach.age());
 
- 
+if (process.env.HIPHOP_TEST) {
+   console.log(mach.name() + "...");
+   console.log(mach.outbuf);
+}

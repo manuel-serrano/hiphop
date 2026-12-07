@@ -16,7 +16,8 @@ try {
    mach.react({});
    mach.react({});
 } catch(e) {
-   if (e.message === "Instantaneous loop detected") {
+   if (e.message === "Instantaneous loop detected"
+      || e.message === "Instantaneous loop.") {
       mach.outbuf += "error dynamic.\n";
    } else if (e.message === "Causality error.") {
       mach.outbuf += "error dynamic.\n";
@@ -33,3 +34,8 @@ try {
    mach.outbuf += "error static.\n";
 }
    
+if (process.env.HIPHOP_TEST) {
+   console.log(mach.name() + "...");
+   console.log(mach.outbuf);
+}
+

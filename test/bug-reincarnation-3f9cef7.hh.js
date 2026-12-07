@@ -16,16 +16,16 @@ const prg = hiphop module() {
 }
 
 const opts = process.env.HIPHOP_TEST_LOOP === "rnca"
-   ? { name: "rnca", loopUnroll: false, reincarnation: true }
+   ? { name: "rnca", reincarnation: true }
    : (process.env.HIPHOP_TEST_LOOP === "unroll"
-      ? { name: "unroll", loopUnroll: true, reincarnation: false }
+      ? { name: "unroll", reincarnation: false }
       : { name: "default" });
 
 export const mach = new hh.ReactiveMachine(prg, opts);
 mach.outbuf = "";
 events.forEach((e, i) => mach.react(e));
 
-if (process.env.HIPHOP_TEST_LOOP) {
+if (process.env.HIPHOP_TEST) {
    console.log(mach.outbuf);
 }
 

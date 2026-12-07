@@ -4,8 +4,8 @@
 /*    -------------------------------------------------------------    */
 /*    Author      :  manuel serrano                                    */
 /*    Creation    :  Thu Nov 30 07:21:01 2023                          */
-/*    Last change :  Tue Apr  8 08:06:54 2025 (serrano)                */
-/*    Copyright   :  2023-25 manuel serrano                            */
+/*    Last change :  Mon Oct  5 13:39:27 2026 (serrano)                */
+/*    Copyright   :  2023-26 manuel serrano                            */
 /*    -------------------------------------------------------------    */
 /*    Generate a TEXT file from a netlist.                             */
 /*=====================================================================*/
@@ -37,7 +37,7 @@ const TYPES = {
    "FALSE": "  0",
    "TRUE": "  1",
    "SIG": "SIG",
-   "SIGACTION": "EMT",
+   "EMIT": "EMT",
    "TEST": "TST",
    "WIRE": "WIR"
 }
@@ -98,7 +98,7 @@ function expr(n) {
 	    + n.fanin.map(f => f.polarity ? f.id : "!" + f.id).join(" v ");
       case "SIG":
       case "ACTION": 
-      case "SIGACTION": 
+      case "EMIT": 
       case "TEST":
       case "AND":
 	 return "="
@@ -116,7 +116,7 @@ function expr(n) {
 function main(argv) {
    const info = JSON.parse(readFileSync(argv[2]));
    info.nets.sort((x, y) => x.id < y.id).forEach(n => {
-      console.log(`[${TYPES[n.type]}] ${padding(n.$ast.ctor + "@" + n.$ast.loc.pos, 12, false)} | ${padding(n.$name, 40)} | ${num(n.id, 5)}${expr(n)} => {${n.fanout.map(f => f.id + "").join(", ")}} <= {${n.fanin.map(f => f.id + "").join(", ")}}`);
+      console.log(`${n.$maybeBottom ? "*" : " "}[${TYPES[n.type] || n.type}] ${padding(n.$ast.ctor + "@" + n.$ast.loc.pos, 12, false)} | ${padding(n.$name, 40)} | ${num(n.id, 5)}${expr(n)} => {${n.fanout.map(f => f.id + "").join(", ")}} <= {${n.fanin.map(f => f.id + "").join(", ")}}`);
    });
 }
 
