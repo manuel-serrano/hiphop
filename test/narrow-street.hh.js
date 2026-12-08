@@ -119,7 +119,6 @@ class Cell {
         hiphop {
           if (this[carSignal].preval === "right")
             emit ${moveSignal}(true);
-          }
         }
       )
     }
