@@ -158,7 +158,13 @@ class Cell {
     case "crash": return "*";
     case "left": return "<";
     case "right": return ">";
-    case "empty": return "_";
+    case "empty":
+      // if there is a crash in adjacent edge, report it here
+      if (this.leftEdge && signals[this.leftEdge.carSignal].nowval === "crash")
+	return "*";
+      if (this.rightEdge && signals[this.rightEdge.carSignal].nowval === "crash")
+	return "*";
+      return "_";
     }
   }
 }
@@ -268,7 +274,7 @@ function Strip(name, size, dx, dy) {
   }
   const lastCell = new Cell(name+(size-1),dx+size-1, dy);
   lastCell.leftEdge = edge;
-  edge.rightCell = lastCell;
+  if (edge) edge.rightCell = lastCell;
   objs.push(lastCell);
   return objs;
 }
@@ -335,14 +341,20 @@ function show(mach, streetObjs) {
 }
 function iota(size) { return Array.from({length: size}, (_, i) => i) }
 
-const streetObjs1 = Street(2, 3);
-export const mach = new hh.ReactiveMachine(MachineCode(streetObjs1));
-mach.outbuf = "";
-mach.react({"cell_ll0": "right", "cell_ll1": "right"});
-mach.outbuf += show(mach, streetObjs1);
-for (const i = 0; i < 2+3+2; i++) {
-  mach.outbuf += "\n";
-  mach.react();
-  mach.outbuf += show(mach, streetObjs1);
+function runexample(twoLaneSize, oneLaneSize, initialSignals, reactions) {
+  const streetObjs = Street(twoLaneSize, oneLaneSize);
+  const mach = new hh.ReactiveMachine(MachineCode(streetObjs));
+  mach.outbuf = "";
+  mach.react(initialSignals);
+  mach.outbuf += show(mach, streetObjs);
+  for (const i = 0; i < reactions-1; i++) {
+    mach.outbuf += "\n";
+    mach.react();
+    mach.outbuf += show(mach, streetObjs);
+  }
+  return mach;
 }
-//console.log(mach1.outbuf);
+
+export const mach = runexample(2,3,{"cell_ll0": "right", "cell_ll1": "right"},2+3+2);
+mach.outbuf += runexample(1,5,{"cell_ow0": "right", "cell_ow4": "left"},4).outbuf;
+mach.outbuf += runexample(1,6,{"cell_ow0": "right", "cell_ow5": "left"},5).outbuf;
