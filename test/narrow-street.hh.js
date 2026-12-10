@@ -164,7 +164,7 @@ class Cell {
 	return "*";
       if (this.rightEdge && signals[this.rightEdge.carSignal].nowval === "crash")
 	return "*";
-      return "_";
+      return "-";
     }
   }
 }
@@ -220,12 +220,33 @@ class Edge {
   }
 }
 
+class TrafficLight {
+  constructor(name, x, y) {
+    this.x = x;
+    this.y = y
+    this.signals = [];
+  }
+  gen() {
+    return [];
+  }
+  char(signals) {
+    return "R";
+  }
+}
+
 function Street(twoLaneSize, oneLaneSize) {
-  const ul = Strip("ul",twoLaneSize,0,0); // upper left
-  const ll = Strip("ll",twoLaneSize,0,2); // lower left
-  const ow = Strip("ow",oneLaneSize,twoLaneSize,1); // one way section
-  const ur = Strip("ur",twoLaneSize,twoLaneSize+oneLaneSize,0); // upper right
-  const lr = Strip("lr",twoLaneSize,twoLaneSize+oneLaneSize,2); // lower right
+  const ul = Strip("ul",twoLaneSize,0,1); // upper left
+  const ll = Strip("ll",twoLaneSize,0,3); // lower left
+  const ow = Strip("ow",oneLaneSize,twoLaneSize,2); // one way section
+  const ur = Strip("ur",twoLaneSize,twoLaneSize+oneLaneSize,1); // upper right
+  const lr = Strip("lr",twoLaneSize,twoLaneSize+oneLaneSize,3); // lower right
+
+  // the traffic lights
+  const leftLight = new TrafficLight("left", twoLaneSize+oneLaneSize, 0);
+  const rightLight = new TrafficLight("right", twoLaneSize-1, 4);
+  leftLight.other = rightLight
+  rightLight.other = leftLight
+
   // the four edges between the two and one way sections
   const ulToOw = new Edge("ulToOw");
   const llToOw = new Edge("llToOw");
@@ -250,7 +271,8 @@ function Street(twoLaneSize, oneLaneSize) {
   lr[0].leftEdge = lrToOw;
   ow.at(-1).rightEdge = lrToOw;
 
-  return ul.concat(ll).concat(ow).concat(ur).concat(lr).concat([ulToOw,llToOw,urToOw,lrToOw])
+  return ul.concat(ll).concat(ow).concat(ur).concat(lr)
+    .concat([ulToOw,llToOw,urToOw,lrToOw,leftLight,rightLight])
 
 }
 
@@ -287,7 +309,7 @@ function cellCombine(l,r) {
 }
 
 function MachineCode(objs) {
-  const carSignals = objs.map(obj => obj.carSignal);
+  const carSignals = objs.map(obj => obj.carSignal).filter(s => s !== undefined);
   return hiphop module () {
     inout ... ${objs.flatMap(obj => obj.signals)};
     inout ... ${carSignals} = "empty" combine cellCombine;
