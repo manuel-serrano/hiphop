@@ -20,6 +20,7 @@ import * as hh from "./hiphop.mjs";
 import * as racket from "./racket.mjs";
 import * as esterel from "./esterel.mjs";
 import * as rocq from "./rocq.mjs";
+import * as rhombus from "./rhombus.mjs";
 
 /*---------------------------------------------------------------------*/
 /*    prop ...                                                         */
@@ -39,7 +40,8 @@ export const prop = new Prop(
    { name: "esterel", ctor: (prg => new esterel.ReactiveMachine(prg, { name: "esterel" })), config: { pre: 0 } },
    { name: "rocq", ctor: (prg => new rocq.ReactiveMachine(prg, { name: "rocq" })), config: { pre: 0, expr: 0, maxLoop: 3, maxSignals: 5, maxSize: 8 } },
    { name: "rocq-constructive", ctor: (prg => new rocq.ReactiveMachine(prg, { name: "rocq", semantics: "constructive" })), config: { pre: 0, expr: 0, maxLoop: 3, maxSignals: 5, maxSize: 8, localSignalsVisible: false } },
-   { name: "rocq-state", ctor: (prg => new rocq.ReactiveMachine(prg, { name: "rocq", semantics: "state" })), config: { pre: 0, expr: 0, maxLoop: 3, maxSignals: 5, maxSize: 8, localSignalsVisible: false } }
+   { name: "rocq-state", ctor: (prg => new rocq.ReactiveMachine(prg, { name: "rocq", semantics: "state" })), config: { pre: 0, expr: 0, maxLoop: 3, maxSignals: 5, maxSize: 8, localSignalsVisible: false } },
+   { name: "rhombus", ctor: (prg => new rhombus.ReactiveMachine(prg, { name: "rhombus" })), config: { pre: 0, expr: 0, present: 1, stdlib: 0, localSignalsVisible: false } }
 );
 
 /*---------------------------------------------------------------------*/
