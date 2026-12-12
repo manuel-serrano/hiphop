@@ -78,7 +78,7 @@ if the if the cell to the left of the edge is going to move.
 */
 
 class Cell {
-  constructor (name, x, y) {
+  constructor (name, x, y, leftSignal, rightSignal) {
     this.carSignal = "cell_"+name;
     this.moveSignal = "move_"+name;
     this.signals = [this.moveSignal],
@@ -88,6 +88,8 @@ class Cell {
     // (each cell has at least one edge)
     this.leftEdge = false,
     this.rightEdge = false
+    this.leftSignal = leftSignal
+    this.rightSignal = rightSignal
     this.name = name;
   }
   gen () {
@@ -149,6 +151,22 @@ class Cell {
             emit ${moveSignal}(true);
           }
         }
+      )
+    }
+    if (this.leftSignal) {
+      code.push(
+	hiphop {
+	  if (this[carSignal].preval === "left")
+	    emit ${this.leftSignal.redSignal}();
+	}
+      )
+    }
+    if (this.rightSignal) {
+      code.push(
+	hiphop {
+	  if (this[carSignal].preval === "right")
+	    emit ${this.rightSignal.redSignal}();
+	}
       )
     }
     return code;
@@ -224,28 +242,49 @@ class TrafficLight {
   constructor(name, x, y) {
     this.x = x;
     this.y = y
-    this.signals = [];
+    this.redSignal = name+"SignalRed";
+    this.greenSignal = name+"SignalGreen";
+    this.signals = [this.redSignal, this.greenSignal];
+    this.name = name;
   }
+  // the traffic light signals are global;
+  // we use the object only for printing
+  // out the state of the street
   gen() {
-    return [];
+    const redSignal = this.redSignal;
+    const greenSignal = this.greenSignal;
+    const otherRedSignal = this.otherSignal.redSignal;
+    const otherGreenSignal = this.otherSignal.greenSignal;
+    return [
+      hiphop {
+	if (this[otherGreenSignal].now) {
+	  emit rightSignalRed();
+	}
+      }
+    ];
   }
   char(signals) {
-    return "R";
+    const red = signals[this.name+"SignalRed"].now;
+    const green = signals[this.name+"SignalGreen"].now;
+    if (red && green) { return "*" }
+    if (red) { return "R" }
+    if (green) { return "G" }
+    return ".";
   }
 }
 
 function Street(twoLaneSize, oneLaneSize) {
-  const ul = Strip("ul",twoLaneSize,0,1); // upper left
-  const ll = Strip("ll",twoLaneSize,0,3); // lower left
-  const ow = Strip("ow",oneLaneSize,twoLaneSize,2); // one way section
-  const ur = Strip("ur",twoLaneSize,twoLaneSize+oneLaneSize,1); // upper right
-  const lr = Strip("lr",twoLaneSize,twoLaneSize+oneLaneSize,3); // lower right
-
   // the traffic lights
   const leftLight = new TrafficLight("left", twoLaneSize+oneLaneSize, 0);
   const rightLight = new TrafficLight("right", twoLaneSize-1, 4);
-  leftLight.other = rightLight
-  rightLight.other = leftLight
+  leftLight.otherSignal = rightLight
+  rightLight.otherSignal = leftLight
+
+  const ul = Strip("ul",twoLaneSize,0,1); // upper left
+  const ll = Strip("ll",twoLaneSize,0,3); // lower left
+  const ow = Strip("ow",oneLaneSize,twoLaneSize,2,leftLight,rightLight); // one way section
+  const ur = Strip("ur",twoLaneSize,twoLaneSize+oneLaneSize,1); // upper right
+  const lr = Strip("lr",twoLaneSize,twoLaneSize+oneLaneSize,3); // lower right
 
   // the four edges between the two and one way sections
   const ulToOw = new Edge("ulToOw");
@@ -280,12 +319,13 @@ function Street(twoLaneSize, oneLaneSize) {
 // builds a section of road (that can be used as either 1/2 of a two way section or
 // as the one-way section); the result list contains `size` cells and `size-1` edges,
 // interleaved as they are connected (so starting with a cell and ending with a cell).
-function Strip(name, size, dx, dy) {
+// leftLight and rightLight will be undefined unless this is the middle section
+function Strip(name, size, dx, dy, leftLight, rightLight) {
   let objs = []
   let edge = false;
   for (const i = 0; i < size-1; i++) {
     const nextEdge = new Edge(name+i);
-    const cell = new Cell(name+i, dx+i, dy);
+    const cell = new Cell(name+i, dx+i, dy, leftLight, rightLight);
     cell.leftEdge = edge;
     cell.rightEdge = nextEdge;
     if (edge) edge.rightCell = cell;
