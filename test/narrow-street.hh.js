@@ -259,12 +259,15 @@ class Edge {
 }
 
 class TrafficLight {
-  constructor(name, x, y, thisLightCell, otherLightCell, mySignalTurn) {
+  constructor(name, x, y, thisLightCell, otherLightCell, mySignalTurn, startsWithTurn) {
     this.x = x;
     this.y = y
     this.redSignal = name+"SignalRed";
     this.greenSignal = name+"SignalGreen";
-    this.signals = [this.redSignal, this.greenSignal];
+    this.countSignal = name+"TurnCount";
+    this.signals = [this.redSignal, this.greenSignal, mySignalTurn];
+    this.counterSignals = [this.countSignal];
+    this.startsWithTurn = startsWithTurn;
     this.name = name;
     this.thisLightCell = thisLightCell;
     this.otherLightCell = otherLightCell;
@@ -278,13 +281,41 @@ class TrafficLight {
     const thisLightCellCarSignal = this.thisLightCell.carSignal;
     const otherLightCellCarSignal = this.otherLightCell.carSignal;
     const mySignalTurn = this.mySignalTurn;
+    const otherSignalTurn = this.otherSignal.mySignalTurn;
+    const countSignal = this.countSignal;
+    const startsWithTurn = this.startsWithTurn;
     const myname = this.name
     const cellname = this.thisLightCell.name;
 
     return [
       hiphop {
+        if (this[mySignalTurn].pre) {
+          if (this[otherLightCellCarSignal].preval !== "empty"
+              && (this[thisLightCellCarSignal].preval === "empty"
+                  || this[countSignal].preval >= maxGreen)) {
+            emit ${otherSignalTurn}();
+            emit ${countSignal}(0);
+          } else {
+            emit ${mySignalTurn}();
+            if (this[greenSignal].pre) {
+              emit ${countSignal}(this[countSignal].preval + 1);
+            }
+          }
+	  // this is kind of a hack to give someone the turn in the first instant
+        } else if (startsWithTurn && !this[otherSignalTurn].pre) {
+          emit ${mySignalTurn}();
+        }
+      },
+      hiphop {
         if (!this[mySignalTurn].now) {
           if (this[otherGreenSignal].now) {
+            emit ${redSignal}();
+          }
+        }
+      },
+      hiphop {
+        if (!this[mySignalTurn].now) {
+          if (this[otherLightCellCarSignal].preval !== "empty") {
             emit ${redSignal}();
           }
         }
@@ -327,8 +358,8 @@ function Street(twoLaneSize, oneLaneSize) {
   // the traffic lights
   const leftLightCell = ll.at(-1);
   const rightLightCell = ur[0];
-  const leftLight = new TrafficLight("left", twoLaneSize-1, 4, leftLightCell, rightLightCell, "leftSignalTurn");
-  const rightLight = new TrafficLight("right", twoLaneSize+oneLaneSize, 0, rightLightCell, leftLightCell, "rightSignalTurn");
+  const leftLight = new TrafficLight("left", twoLaneSize-1, 4, leftLightCell, rightLightCell, "leftSignalTurn", true);
+  const rightLight = new TrafficLight("right", twoLaneSize+oneLaneSize, 0, rightLightCell, leftLightCell, "rightSignalTurn", false);
   leftLight.otherSignal = rightLight
   rightLight.otherSignal = leftLight
 
@@ -397,38 +428,33 @@ function cellCombine(l,r) {
   return "crash";
 }
 
+// The most instants a light may hold the turn while it is green and a
+// car is waiting at the other light.
+const maxGreen = 6;
+
 function MachineCode(objs) {
   const carSignals = objs.map(obj => obj.carSignal).filter(s => s !== undefined);
   return hiphop module () {
     inout ... ${objs.flatMap(obj => obj.signals)};
     inout ... ${carSignals} = "empty" combine cellCombine;
-    inout rightSignalTurn, leftSignalTurn;
+    inout ... ${objs.flatMap(obj => obj.counterSignals ?? [])} = 0;
     crash: {
-      fork {
-        loop {
-          emit rightSignalTurn();
-          yield;
-          emit leftSignalTurn();
-          yield;
-        }
-      } par {
-        loop {
-          // reset all the car signals to "empty" in the current instant
+      loop {
+        // reset all the car signals to "empty" in the current instant
+        ${carSignals.map(s => hiphop {
+          emit ${s}("empty");
+        })};
+        fork {
+          // run the simulation,
+          fork ${objs.map(o => o.gen())};
+        } par {
+          // watching for a crash.
           ${carSignals.map(s => hiphop {
-            emit ${s}("empty");
+            if (this[s].nowval === "crash")
+              break crash;
           })};
-          fork {
-            // run the simulation,
-            fork ${objs.map(o => o.gen())};
-          } par {
-            // watching for a crash.
-            ${carSignals.map(s => hiphop {
-              if (this[s].nowval === "crash")
-                break crash;
-            })};
-          }
-          yield;
         }
+        yield;
       }
     }
     yield;
@@ -469,15 +495,24 @@ function runexample(twoLaneSize, oneLaneSize, initialSignals, reactions) {
   const mach = new hh.ReactiveMachine(MachineCode(streetObjs));
   mach.outbuf = "";
   mach.react(initialSignals);
-  mach.outbuf += show(mach, streetObjs);
+  mach.outbuf += show(mach, streetObjs); console.log(show(mach,streetObjs));
   for (const i = 0; i < reactions-1; i++) {
     mach.outbuf += "\n";
     mach.react();
-    mach.outbuf += show(mach, streetObjs);
+    mach.outbuf += show(mach, streetObjs);    console.log(show(mach,streetObjs));
   }
   return mach;
 }
 
+/*
 export const mach = runexample(2,3,{"cell_ll0": "right", "cell_ll1": "right"},2+3+2);
 mach.outbuf += runexample(1,5,{"cell_ow0": "right", "cell_ow4": "left"},4).outbuf;
 mach.outbuf += runexample(1,6,{"cell_ow0": "right", "cell_ow5": "left"},5).outbuf;
+*/
+//export const mach = runexample(3,3,{"cell_ll0": "right"},3+3+3);
+console.log("two cars navigate the narrow section")
+export const mach = runexample(3,3,{"cell_ll0": "right", "cell_ur2": "left"},14);
+console.log("a crash")
+mach.outbuf += runexample(1,5,{"cell_ow0": "right", "cell_ow4": "left"},4).outbuf;
+
+//console.log(mach.outbuf)
