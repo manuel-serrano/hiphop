@@ -154,19 +154,25 @@ class Cell {
       )
     }
     if (this.leftSignal) {
+      const x = this.x
+      const y = this.y
       code.push(
-	hiphop {
-	  if (this[carSignal].preval === "left")
-	    emit ${this.leftSignal.redSignal}();
-	}
+        hiphop {
+          if (this[carSignal].preval === "left") {
+            emit ${this.leftSignal.redSignal}();
+          }
+        }
       )
     }
     if (this.rightSignal) {
+      const x = this.x
+      const y = this.y
       code.push(
-	hiphop {
-	  if (this[carSignal].preval === "right")
-	    emit ${this.rightSignal.redSignal}();
-	}
+        hiphop {
+          if (this[carSignal].preval === "right") {
+            emit ${this.rightSignal.redSignal}();
+          }
+        }
       )
     }
     return code;
@@ -179,9 +185,9 @@ class Cell {
     case "empty":
       // if there is a crash in adjacent edge, report it here
       if (this.leftEdge && signals[this.leftEdge.carSignal].nowval === "crash")
-	return "*";
+        return "*";
       if (this.rightEdge && signals[this.rightEdge.carSignal].nowval === "crash")
-	return "*";
+        return "*";
       return "-";
     }
   }
@@ -229,18 +235,18 @@ class Edge {
       }
     }
     return [
-      trafficLight 
-	? hiphop {
-	  if (this[trafficLight.greenSignal].now)
-	    ${leftnoLightCode}
-	}
+      trafficLight
+        ? hiphop {
+          if (this[trafficLight.greenSignal].now)
+            ${leftnoLightCode}
+        }
         : leftnoLightCode,
       trafficLight
       ? hiphop {
-	  if (this[trafficLight.greenSignal].now)
-	    ${rightnoLightCode}
-	} 
-	: rightnoLightCode,
+          if (this[trafficLight.greenSignal].now)
+            ${rightnoLightCode}
+        }
+        : rightnoLightCode,
       hiphop {
         if (this[carSignal].nowval === "right") {
           emit ${rightCellSignal}("right");
@@ -277,30 +283,30 @@ class TrafficLight {
 
     return [
       hiphop {
-	if (!this[mySignalTurn].now) {
-	  if (this[otherGreenSignal].now) {
-	    emit ${redSignal}();
-	  }
-	}
+        if (!this[mySignalTurn].now) {
+          if (this[otherGreenSignal].now) {
+            emit ${redSignal}();
+          }
+        }
       },
       hiphop {
-	if (this[thisLightCellCarSignal].preval === "empty")
-	  emit ${redSignal}();
+        if (this[thisLightCellCarSignal].preval === "empty")
+          emit ${redSignal}();
       },
       /*
       hiphop {
-	if (! this[redSignal].now)
-	  emit ${greenSignal}();
+        if (! this[redSignal].now)
+          emit ${greenSignal}();
       },
       */
       hiphop {
-	if (this[thisLightCellCarSignal].preval !== "empty") {
-	  //if (this[otherLightCellCarSignal].preval === "empty") {
-	    if (!this[redSignal].now) {
-	      emit ${greenSignal}();
-	    }
-	  //}
-	}
+        if (this[thisLightCellCarSignal].preval !== "empty") {
+          //if (this[otherLightCellCarSignal].preval === "empty") {
+            if (!this[redSignal].now) {
+              emit ${greenSignal}();
+            }
+          //}
+        }
       }
     ];
   }
@@ -402,30 +408,30 @@ function MachineCode(objs) {
     inout rightSignalTurn, leftSignalTurn;
     crash: {
       fork {
-	loop {
-	  emit rightSignalTurn();
-	  yield;
-	  emit leftSignalTurn();
-	  yield;
-	}
+        loop {
+          emit rightSignalTurn();
+          yield;
+          emit leftSignalTurn();
+          yield;
+        }
       } par {
-	loop {
-	  // reset all the car signals to "empty" in the current instant
-	  ${carSignals.map(s => hiphop {
+        loop {
+          // reset all the car signals to "empty" in the current instant
+          ${carSignals.map(s => hiphop {
             emit ${s}("empty");
-	  })};
-	  fork {
+          })};
+          fork {
             // run the simulation,
             fork ${objs.map(o => o.gen())};
-	  } par {
+          } par {
             // watching for a crash.
             ${carSignals.map(s => hiphop {
               if (this[s].nowval === "crash")
-		break crash;
+                break crash;
             })};
-	  }
-	  yield;
-	}
+          }
+          yield;
+        }
       }
     }
     yield;
