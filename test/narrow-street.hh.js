@@ -188,13 +188,14 @@ class Cell {
 }
 
 class Edge {
-  constructor (name) {
+  constructor (name, trafficLight) {
     this.leftOk = "leftok_"+name;
     this.rightOk = "rightok_"+name;
     this.carSignal = "edge_"+name;
     this.signals = [this.leftOk,this.rightOk];
     this.x = false,
     this.y = false,
+    this.trafficLight = trafficLight;
 
     // these are always filled in after creation;
     // edges always have two adjacent cells
@@ -203,30 +204,43 @@ class Edge {
     this.name = name;
   }
   gen () {
-    let carSignal = this.carSignal;
-    let rightCellSignal = this.rightCell.carSignal;
-    let leftCellSignal = this.leftCell.carSignal;
-    let rightMoveSignal = this.rightCell.moveSignal;
-    let leftMoveSignal = this.leftCell.moveSignal;
-    let leftOk = this.leftOk;
-    let rightOk = this.rightOk;
-    return [
-      hiphop {
-        if (this[rightCellSignal].preval === "right") {
-          if (this[rightMoveSignal].now)
-            emit ${rightOk}(true);
-        } else {
-          emit ${rightOk}(true);
-        }
-      },
-      hiphop {
-        if (this[leftCellSignal].preval === "left") {
-          if (this[leftMoveSignal].now)
-            emit ${leftOk}(true);
-        } else {
+    const carSignal = this.carSignal;
+    const rightCellSignal = this.rightCell.carSignal;
+    const leftCellSignal = this.leftCell.carSignal;
+    const rightMoveSignal = this.rightCell.moveSignal;
+    const leftMoveSignal = this.leftCell.moveSignal;
+    const leftOk = this.leftOk;
+    const rightOk = this.rightOk;
+    const trafficLight = this.trafficLight
+    const leftnoLightCode = hiphop {
+      if (this[leftCellSignal].preval === "left") {
+        if (this[leftMoveSignal].now)
           emit ${leftOk}(true);
-        }
-      },
+      } else {
+        emit ${leftOk}(true);
+      }
+    }
+    const rightnoLightCode = hiphop {
+      if (this[rightCellSignal].preval === "right") {
+        if (this[rightMoveSignal].now)
+          emit ${rightOk}(true);
+      } else {
+        emit ${rightOk}(true);
+      }
+    }
+    return [
+      trafficLight 
+	? hiphop {
+	  if (this[trafficLight.greenSignal].now)
+	    ${leftnoLightCode}
+	}
+        : leftnoLightCode,
+      trafficLight
+      ? hiphop {
+	  if (this[trafficLight.greenSignal].now)
+	    ${rightnoLightCode}
+	} 
+	: rightnoLightCode,
       hiphop {
         if (this[carSignal].nowval === "right") {
           emit ${rightCellSignal}("right");
@@ -239,26 +253,53 @@ class Edge {
 }
 
 class TrafficLight {
-  constructor(name, x, y) {
+  constructor(name, x, y, thisLightCell, otherLightCell, mySignalTurn) {
     this.x = x;
     this.y = y
     this.redSignal = name+"SignalRed";
     this.greenSignal = name+"SignalGreen";
     this.signals = [this.redSignal, this.greenSignal];
     this.name = name;
+    this.thisLightCell = thisLightCell;
+    this.otherLightCell = otherLightCell;
+    this.mySignalTurn = mySignalTurn;
   }
-  // the traffic light signals are global;
-  // we use the object only for printing
-  // out the state of the street
   gen() {
     const redSignal = this.redSignal;
     const greenSignal = this.greenSignal;
     const otherRedSignal = this.otherSignal.redSignal;
     const otherGreenSignal = this.otherSignal.greenSignal;
+    const thisLightCellCarSignal = this.thisLightCell.carSignal;
+    const otherLightCellCarSignal = this.otherLightCell.carSignal;
+    const mySignalTurn = this.mySignalTurn;
+    const myname = this.name
+    const cellname = this.thisLightCell.name;
+
     return [
       hiphop {
-	if (this[otherGreenSignal].now) {
-	  emit rightSignalRed();
+	if (!this[mySignalTurn].now) {
+	  if (this[otherGreenSignal].now) {
+	    emit ${redSignal}();
+	  }
+	}
+      },
+      hiphop {
+	if (this[thisLightCellCarSignal].preval === "empty")
+	  emit ${redSignal}();
+      },
+      /*
+      hiphop {
+	if (! this[redSignal].now)
+	  emit ${greenSignal}();
+      },
+      */
+      hiphop {
+	if (this[thisLightCellCarSignal].preval !== "empty") {
+	  //if (this[otherLightCellCarSignal].preval === "empty") {
+	    if (!this[redSignal].now) {
+	      emit ${greenSignal}();
+	    }
+	  //}
 	}
       }
     ];
@@ -274,23 +315,28 @@ class TrafficLight {
 }
 
 function Street(twoLaneSize, oneLaneSize) {
-  // the traffic lights
-  const leftLight = new TrafficLight("left", twoLaneSize+oneLaneSize, 0);
-  const rightLight = new TrafficLight("right", twoLaneSize-1, 4);
-  leftLight.otherSignal = rightLight
-  rightLight.otherSignal = leftLight
-
+  // the two way sections of the street
   const ul = Strip("ul",twoLaneSize,0,1); // upper left
   const ll = Strip("ll",twoLaneSize,0,3); // lower left
-  const ow = Strip("ow",oneLaneSize,twoLaneSize,2,leftLight,rightLight); // one way section
   const ur = Strip("ur",twoLaneSize,twoLaneSize+oneLaneSize,1); // upper right
   const lr = Strip("lr",twoLaneSize,twoLaneSize+oneLaneSize,3); // lower right
 
+  // the traffic lights
+  const leftLightCell = ll.at(-1);
+  const rightLightCell = ur[0];
+  const leftLight = new TrafficLight("left", twoLaneSize-1, 4, leftLightCell, rightLightCell, "leftSignalTurn");
+  const rightLight = new TrafficLight("right", twoLaneSize+oneLaneSize, 0, rightLightCell, leftLightCell, "rightSignalTurn");
+  leftLight.otherSignal = rightLight
+  rightLight.otherSignal = leftLight
+
   // the four edges between the two and one way sections
   const ulToOw = new Edge("ulToOw");
-  const llToOw = new Edge("llToOw");
-  const urToOw = new Edge("urToOw");
+  const llToOw = new Edge("llToOw",leftLight);
+  const urToOw = new Edge("urToOw",rightLight);
   const lrToOw = new Edge("lrToOw");
+
+  // the one way section of the street
+  const ow = Strip("ow",oneLaneSize,twoLaneSize,2,leftLight,rightLight);
 
   // wire two-way street on the left to the one way section
   ulToOw.leftCell = ul.at(-1);
@@ -334,7 +380,7 @@ function Strip(name, size, dx, dy, leftLight, rightLight) {
     objs.push(cell);
     objs.push(nextEdge);
   }
-  const lastCell = new Cell(name+(size-1),dx+size-1, dy);
+  const lastCell = new Cell(name+(size-1),dx+size-1, dy, leftLight, rightLight);
   lastCell.leftEdge = edge;
   if (edge) edge.rightCell = lastCell;
   objs.push(lastCell);
@@ -353,22 +399,34 @@ function MachineCode(objs) {
   return hiphop module () {
     inout ... ${objs.flatMap(obj => obj.signals)};
     inout ... ${carSignals} = "empty" combine cellCombine;
-    crash: loop {
-      // reset all the car signals to "empty" in the current instant
-      ${carSignals.map(s => hiphop {
-        emit ${s}("empty");
-      })};
+    inout rightSignalTurn, leftSignalTurn;
+    crash: {
       fork {
-        // run the simulation,
-        fork ${objs.map(o => o.gen())};
+	loop {
+	  emit rightSignalTurn();
+	  yield;
+	  emit leftSignalTurn();
+	  yield;
+	}
       } par {
-        // watching for a crash.
-        ${carSignals.map(s => hiphop {
-          if (this[s].nowval === "crash")
-            break crash;
-        })};
+	loop {
+	  // reset all the car signals to "empty" in the current instant
+	  ${carSignals.map(s => hiphop {
+            emit ${s}("empty");
+	  })};
+	  fork {
+            // run the simulation,
+            fork ${objs.map(o => o.gen())};
+	  } par {
+            // watching for a crash.
+            ${carSignals.map(s => hiphop {
+              if (this[s].nowval === "crash")
+		break crash;
+            })};
+	  }
+	  yield;
+	}
       }
-      yield;
     }
     yield;
     // after a crash, we just freeze all the car signals
