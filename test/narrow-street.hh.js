@@ -290,24 +290,21 @@ class TrafficLight {
         }
       },
       hiphop {
-        if (this[thisLightCellCarSignal].preval === "empty")
-          emit ${redSignal}();
+	if (this[thisLightCellCarSignal].preval === "empty") {
+	  if (!this[greenSignal].pre) {
+	    emit ${redSignal}();
+	  } else if (this[otherLightCellCarSignal].preval !== "empty") {
+	    emit ${redSignal}();
+	  }
+	}
       },
-      /*
       hiphop {
-        if (! this[redSignal].now)
-          emit ${greenSignal}();
+	if (this[thisLightCellCarSignal].preval !== "empty" || this[greenSignal].pre) {
+	  if (!this[redSignal].now) {
+	    emit ${greenSignal}();
+	  }
+	}
       },
-      */
-      hiphop {
-        if (this[thisLightCellCarSignal].preval !== "empty") {
-          //if (this[otherLightCellCarSignal].preval === "empty") {
-            if (!this[redSignal].now) {
-              emit ${greenSignal}();
-            }
-          //}
-        }
-      }
     ];
   }
   char(signals) {
