@@ -35,14 +35,15 @@
       "mocha": "^10.2.0"
    },
    "scripts": {
-     "test": "HIPHOP_DEBUG=0 HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js",
-     "test.unroll": "HIPHOP_DEBUG=0 HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js unroll",
-     "test.unrolltrap": "HIPHOP_DEBUG=0 HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js unrolltrap",
-     "test.uncycle": "HIPHOP_DEBUG=0 HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit --timeout 5000 test/**/*.test.js uncycle",
-     "test.uncyclesat": "HIPHOP_DEBUG=0 HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit --timeout 5000 test/**/*.test.js uncyclesat",
-     "test.nonative": "HIPHOP_DEBUG=0 HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js nonative",
-     "test.old": "HIPHOP_DEBUG=0 HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js old",
-     "test.int": "HIPHOP_DEBUG=0 HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js int",
+     "test": "HIPHOP_DEBUG=false HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js",
+     "test.unroll": "HIPHOP_DEBUG=false HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js unroll",
+     "test.unrolltrap": "HIPHOP_DEBUG=false HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js unrolltrap",
+     "test.uncycle": "HIPHOP_DEBUG=false HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit --timeout 5000 test/**/*.test.js uncycle",
+     "test.uncyclesat": "HIPHOP_DEBUG=false HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit --timeout 5000 test/**/*.test.js uncyclesat",
+     "test.nonative": "HIPHOP_DEBUG=false HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js nonative",
+     "test.forcenative": "HIPHOP_DEBUG=false HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js forcenative",
+     "test.old": "HIPHOP_DEBUG=false HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js old",
+     "test.int": "HIPHOP_DEBUG=false HIPHOP_RESOLVE=\".\" NODE_OPTIONS=\"--enable-source-maps --no-warnings --loader ./lib/hiphop-loader.mjs\" mocha --exit test/**/*.test.js int",
      "test.random": "node testrandom/test.mjs",
      "prepare": "node etc/configure.js package.json lib/config.js.in lib/config.js && node etc/buildmodules.js"
    }

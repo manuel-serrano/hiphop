@@ -45,7 +45,7 @@ function run(label, m) {
    return label + ": " + vals.join(" ") + "\n";
 }
 
-export const mach = new hh.ReactiveMachine(counter, { native: true });
+export const mach = new hh.ReactiveMachine(counter, { native: "auto" });
 mach.outbuf = run("native", mach)
-   + run("interpreted", new hh.ReactiveMachine(counter, { native: false }))
+   + run("interpreted", new hh.ReactiveMachine(counter, { native: "none" }))
    + run("cyclic", new hh.ReactiveMachine(cyclic));

@@ -12,7 +12,7 @@ const prg = hiphop module() {
    pragma { mach.outbuf += ("L "+ mach.age() + "\n"); }
 }
 
-const opts = {"name":"rnc", native: false};
+const opts = {"name":"rnc", native: "none"};
 export const mach = new hh.ReactiveMachine(prg, opts);
 mach.outbuf = "";
 

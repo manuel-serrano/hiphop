@@ -15,7 +15,7 @@ const prg = hiphop module() {
    } every (g49906.now);
 }
 
-const opts = {"name":"default","native":false};
+const opts = {"name":"default","native": "none"};
 export const mach = new hh.ReactiveMachine(prg, opts);
 mach.outbuf = "";
 

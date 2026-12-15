@@ -13,7 +13,7 @@ const prg = hiphop module() {
    }
 }
 
-const opts = {"name":"rnc", native: false};
+const opts = {"name":"rnc"};
 export const mach = new hh.ReactiveMachine(prg, opts);
 mach.outbuf = "";
 

@@ -3,7 +3,7 @@
 /*    -------------------------------------------------------------    */
 /*    Author      :  Manuel Serrano                                    */
 /*    Creation    :  Tue Nov 21 07:42:24 2023                          */
-/*    Last change :  Tue Nov 10 14:16:13 2026 (serrano)                */
+/*    Last change :  Mon Dec 14 16:17:59 2026 (serrano)                */
 /*    Copyright   :  2023-26 Manuel Serrano                            */
 /*    -------------------------------------------------------------    */
 /*    Testing driver.                                                  */
@@ -123,9 +123,16 @@ async function main(argv) {
 
    idx = argv.indexOf("nonative");
    if (idx >= 0) {
-      hiphop.ReactiveMachine.setConfiguration({ Native: false });
+      hiphop.ReactiveMachine.setConfiguration({ Native: "none" });
       argv.splice(idx, 1);
       args += " nonative";
+   }
+
+   idx = argv.indexOf("forcenative");
+   if (idx >= 0) {
+      hiphop.ReactiveMachine.setConfiguration({ Native: "force" });
+      argv.splice(idx, 1);
+      args += " forcenative";
    }
 
    idx = argv.indexOf("unrolltrap");
