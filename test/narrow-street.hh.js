@@ -4,20 +4,20 @@ import * as hh from "@hop/hiphop";
 
 This program models a two-way street that has a narrow section of
 street that is not wide enough for two cars to pass each other and yet
-still allows cars to pass in both directions. To control the flow of
-traffic, there are two lights, one on each end of the narrow section
-that lets cars only go in one direction at a time.
+still allows cars to pass in both directions by taking turns. To
+control the flow of traffic, there are two lights, one on each end of
+the narrow section that lets cars only go in one direction at a time.
 
-The simulation is organized according to this diagram, with five
-horizontal succession of boxes and pipes that represent sections of
-the road. There are two of those sections for each of the two two-way
-portions of the road, one on the left and one on the right with a
-narrow section of road in between them.  Each of those section of road
-is a series of alternating cells (written with the □ character) and
-boundaries (written with the | character).  The arrows (hyphens and
-greater than less thans) on the top and bottom indicate the flow of
-traffic for the corresponding portion of the road. The section in the
-middle has flow both directions. The "RG" is where the red/green
+The simulation is organized according to this diagram with five
+sections of road. There are two of those sections for each of the two
+two-way portions of the road, one on the left and one on the right
+with a single section of road in between them representing the narrow
+part of the road.  Each of those section of road is drawn with a
+series of alternating cells (written with the □ character) and
+boundaries (written with the | character).  The arrows (hyphens,
+greater thans, and less thans) on the top and bottom indicate the flow
+of traffic for the corresponding portion of the road. The section in
+the middle has flow both directions. The "RG" is where the red/green
 lights that control the flow into the narrow section of the road.
 
    <------                        RG    <------
@@ -31,10 +31,10 @@ has a corresponding `Edge` object, which each generate Esterel code
 based on a number of signals. Each `Cell` also has some (x,y)
 coordinates and can compute a character based on the signals' values
 to show the current state of the simulation. Those drawings look a bit
-like the diagram above, except only the □ positions constribute to the
-drawing.
+like the diagram above, except only the □ positions contribute to the
+drawing. Two two RG each have a corresponding TrafficLight object.
 
-There are both cells and edges to make collision detection work
+The cells and edges coordinate to make collision detection work
 well. In particular, in a single instant (assuming no collisions),
 each car moves from a cell into an edge and then back out of the edge
 to the next cell. So if two cars are in adjacent cells heading towards
@@ -42,16 +42,16 @@ each other, they'll crash in an edge and if they are separated by a
 single cell, they'll crash in the cell between them.
 
 Both cells and edges have a carSignal. These signals' values indicate
-what is on that portion of the road and the values of the cellSignals
-are the state of the simulation (and thus are what is rendered after
-each instant). Each of these signals have four possible values: empty
-(no car), left (a car moving to the left) right (a car moving to the
-right), or crash (two cars crashed on this cell or edge). The values
-are arranged in a lattice like this, so that if both left and right
-are emitted in a single instant then the the cell holds "crash". There
-is also a trap around the entire simulation that detects any crash
-signals and exits the main simulation loop, going to one that just
-holds the cells current values for all future instants.
+what is on that portion of the road and the values of the cell's
+carSignals are the state of the simulation (and thus are what is
+rendered after each instant). Each of these carSignals have four
+possible values: empty (no car), left (a car moving to the left) right
+(a car moving to the right), or crash (two cars crashed on this cell
+or edge). The values are arranged in a lattice like this, so that if
+both left and right are emitted in a single instant then the the cell
+holds "crash". There is also a trap around the entire simulation that
+detects any crash signals and exits the main simulation loop, going to
+one that just holds the cells current values for all future instants.
 
      crash
      /   \
@@ -62,18 +62,31 @@ holds the cells current values for all future instants.
      empty
 
 
-Beyond those signals there are three classes of signals whose presence
-are used to determine if a car can move. These signals help
-orchestrate the movement so that the cars that are all in a line can
-move together if the frontmost car isn't blocked. In more detail, each
-edge has two signals "leftOk" and "rightOk" and each cell has a "move"
-signal. The move signal is emitted when the car in the cell is going
-to leave the cell this instant, so it will propagate from the
-frontmost car backwards across the line of cards that are
-moving. Because of the edge cells, though it propagates through the
-"leftOk" and "rightOk" cells. The rightOk cell is emitted if the cell
-to the right of the edge is going to move and leftOk cell is emitted
-if the if the cell to the left of the edge is going to move.
+Beyond those signals there are three classes of signals that the cells
+and edges maintain whose presence are used to determine if a car can
+move. These signals help orchestrate the movement so that the cars
+that are all in a line can move together if the frontmost car isn't
+blocked. In more detail, each edge has two signals "leftOk" and
+"rightOk" and each cell has a "move" signal. The move signal is
+emitted when the car in the cell is going to leave the cell this
+instant, so it will propagate from the frontmost car backwards across
+the line of cards that are moving. Because of the edge cells, though
+it propagates through the "leftOk" and "rightOk" cells. The rightOk
+cell is emitted if the cell to the right of the edge is going to move
+and leftOk cell is emitted if the if the cell to the left of the edge
+is going to move.
+
+Finally, the traffic lights have a number of signals that control
+which light is which color; these are explained in the code for the
+traffic light.
+
+Each object also plays a role in the render of the state of the
+simulation; it has (x,y) coordinates that determine which spot in the
+diagram it controls and a `char` method that consumes the signals and
+returns the character to print. The Esterel code for each of the
+cells, edges, and lights are built in the `gen` methods of the objects
+and the MachineCode function collects all of the code together,
+declares the signals and monitors for a crash.
 
 */
 
@@ -286,13 +299,51 @@ class TrafficLight {
     const startsWithTurn = this.startsWithTurn;
     const myname = this.name
     const cellname = this.thisLightCell.name;
+    const maxGreen = 6;
+
+    /* the basic approach to the traffic lights is a number of
+       conditions that force one or both of the lights to be red. If
+       only one then we know the other must be green.
+
+      One of the must-be-red conditions is in the Cell code; When a
+      cells that are in the middle section has a car, the direction
+      that car is moving forces the opposite light to be red.
+
+      We need to break ties in some of the conditions, so we use two
+      signals, otherSignalTurn and mySignalTurn which give a
+      (changing) priority to the two lights. To resolve cycles, it is
+      enough to just alternate turns between these two signals but we
+      also use them for a form of flow control.
+    */
 
     return [
+      // in the first instant, both signals are red
+      hiphop {
+	if (!this[mySignalTurn].pre && !this[otherSignalTurn].pre) {
+	  emit ${redSignal}();
+	}
+      },
+
+      // give the turn in the first instant based on `startsWithTurn`
+      startsWithTurn ?
+	hiphop {
+	  if (!this[mySignalTurn].pre && !this[otherSignalTurn].pre) {
+            emit ${mySignalTurn}();
+	  }
+	}
+      : hiphop{ },
+
+      // the light with the turn decides if it gives the turn up or
+      // not it gives it up when we do not have a car waitin but the
+      // other side does or when we have had the turn for too
+      // long. Otherwise, the side with the turn keeps it
       hiphop {
         if (this[mySignalTurn].pre) {
           if (this[otherLightCellCarSignal].preval !== "empty"
-              && (this[thisLightCellCarSignal].preval === "empty"
-                  || this[countSignal].preval >= maxGreen)) {
+              && (this[thisLightCellCarSignal].preval === "empty")) {
+            emit ${otherSignalTurn}();
+            emit ${countSignal}(0);
+	  } else if (this[countSignal].preval >= maxGreen) {
             emit ${otherSignalTurn}();
             emit ${countSignal}(0);
           } else {
@@ -300,40 +351,31 @@ class TrafficLight {
             if (this[greenSignal].pre) {
               emit ${countSignal}(this[countSignal].preval + 1);
             }
-          }
-	  // this is kind of a hack to give someone the turn in the first instant
-        } else if (startsWithTurn && !this[otherSignalTurn].pre) {
-          emit ${mySignalTurn}();
-        }
+	  }
+	}
       },
+      // defer to the other side when it isn't my turn by checking
+      // the cell at the other light.
       hiphop {
-        if (!this[mySignalTurn].now) {
-          if (this[otherGreenSignal].now) {
-            emit ${redSignal}();
-          }
-        }
-      },
-      hiphop {
-        if (!this[mySignalTurn].now) {
-          if (this[otherLightCellCarSignal].preval !== "empty") {
-            emit ${redSignal}();
-          }
-        }
-      },
-      hiphop {
-	if (this[thisLightCellCarSignal].preval === "empty") {
-	  if (!this[greenSignal].pre) {
-	    emit ${redSignal}();
-	  } else if (this[otherLightCellCarSignal].preval !== "empty") {
+	if (!this[mySignalTurn].now) {
+	  if (this[otherLightCellCarSignal].preval !== "empty") {
 	    emit ${redSignal}();
 	  }
 	}
       },
+      // if the other side is green, we turn red; here the turn
+      // breaks a nonconstructive cycle
       hiphop {
-	if (this[thisLightCellCarSignal].preval !== "empty" || this[greenSignal].pre) {
-	  if (!this[redSignal].now) {
-	    emit ${greenSignal}();
+	if (!this[mySignalTurn].now) {
+	  if (this[otherGreenSignal].now) {
+	    emit ${redSignal}();
 	  }
+	}
+      },
+      // finally, we're green whenever nothing else made us red
+      hiphop {
+	if (!this[redSignal].now) {
+	  emit ${greenSignal}();
 	}
       },
     ];
@@ -348,6 +390,8 @@ class TrafficLight {
   }
 }
 
+// This function builds the set of objects for the street, given the
+// number of cells in the two-lane and one-lane portion of the street.
 function Street(twoLaneSize, oneLaneSize) {
   // the two way sections of the street
   const ul = Strip("ul",twoLaneSize,0,1); // upper left
@@ -358,8 +402,12 @@ function Street(twoLaneSize, oneLaneSize) {
   // the traffic lights
   const leftLightCell = ll.at(-1);
   const rightLightCell = ur[0];
-  const leftLight = new TrafficLight("left", twoLaneSize-1, 4, leftLightCell, rightLightCell, "leftSignalTurn", true);
-  const rightLight = new TrafficLight("right", twoLaneSize+oneLaneSize, 0, rightLightCell, leftLightCell, "rightSignalTurn", false);
+  const leftLight =
+	new TrafficLight("left", twoLaneSize-1, 4,
+			 leftLightCell, rightLightCell, "leftSignalTurn", true);
+  const rightLight =
+	new TrafficLight("right", twoLaneSize+oneLaneSize, 0,
+			 rightLightCell, leftLightCell, "rightSignalTurn", false);
   leftLight.otherSignal = rightLight
   rightLight.otherSignal = leftLight
 
@@ -421,18 +469,13 @@ function Strip(name, size, dx, dy, leftLight, rightLight) {
   return objs;
 }
 
-function cellCombine(l,r) {
-  if (l === r) return l;
-  if (l === "empty") return r;
-  if (r === "empty") return l;
-  return "crash";
-}
-
-// The most instants a light may hold the turn while it is green and a
-// car is waiting at the other light.
-const maxGreen = 6;
-
 function MachineCode(objs) {
+  function cellCombine(l,r) {
+    if (l === r) return l;
+    if (l === "empty") return r;
+    if (r === "empty") return l;
+    return "crash";
+  }
   const carSignals = objs.map(obj => obj.carSignal).filter(s => s !== undefined);
   return hiphop module () {
     inout ... ${objs.flatMap(obj => obj.signals)};
@@ -458,7 +501,7 @@ function MachineCode(objs) {
       }
     }
     yield;
-    // after a crash, we just freeze all the car signals
+    // after a crash, we freeze all the car signals
     // at their values when the crash happened.
     loop {
       ${carSignals.map(s => hiphop {
@@ -470,6 +513,7 @@ function MachineCode(objs) {
 }
 
 function show(mach, streetObjs) {
+  function iota(size) { return Array.from({length: size}, (_, i) => i) }
   let xsize = 0;
   let ysize = 0;
   streetObjs.map(obj => {
@@ -488,31 +532,24 @@ function show(mach, streetObjs) {
   }
   return strs.join("\n") + "\n";
 }
-function iota(size) { return Array.from({length: size}, (_, i) => i) }
 
-function runexample(twoLaneSize, oneLaneSize, initialSignals, reactions) {
+function runexample(description, twoLaneSize, oneLaneSize, initialSignals, reactions) {
   const streetObjs = Street(twoLaneSize, oneLaneSize);
   const mach = new hh.ReactiveMachine(MachineCode(streetObjs));
-  mach.outbuf = "";
+  mach.outbuf = description + "\n";
   mach.react(initialSignals);
-  mach.outbuf += show(mach, streetObjs); console.log(show(mach,streetObjs));
+  mach.outbuf += show(mach, streetObjs);
   for (const i = 0; i < reactions-1; i++) {
     mach.outbuf += "\n";
     mach.react();
-    mach.outbuf += show(mach, streetObjs);    console.log(show(mach,streetObjs));
+    mach.outbuf += show(mach, streetObjs);
   }
   return mach;
 }
 
-/*
-export const mach = runexample(2,3,{"cell_ll0": "right", "cell_ll1": "right"},2+3+2);
-mach.outbuf += runexample(1,5,{"cell_ow0": "right", "cell_ow4": "left"},4).outbuf;
-mach.outbuf += runexample(1,6,{"cell_ow0": "right", "cell_ow5": "left"},5).outbuf;
-*/
-//export const mach = runexample(3,3,{"cell_ll0": "right"},3+3+3);
-console.log("two cars navigate the narrow section")
-export const mach = runexample(3,3,{"cell_ll0": "right", "cell_ur2": "left"},14);
-console.log("a crash")
-mach.outbuf += runexample(1,5,{"cell_ow0": "right", "cell_ow4": "left"},4).outbuf;
-
-//console.log(mach.outbuf)
+export const mach = runexample("three cars navigate the narrow section", 3, 3,
+			       {"cell_ll1": "right",
+				"cell_ur1": "left",
+				"cell_ur2": "left"},
+			       14);
+mach.outbuf += "\n" + runexample("a crash", 1,5,{"cell_ow0": "right", "cell_ow4": "left"},4).outbuf;
