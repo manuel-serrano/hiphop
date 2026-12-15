@@ -334,16 +334,18 @@ class TrafficLight {
       : hiphop{ },
 
       // the light with the turn decides if it gives the turn up or
-      // not it gives it up when we do not have a car waitin but the
-      // other side does or when we have had the turn for too
-      // long. Otherwise, the side with the turn keeps it
+      // not. It gives it up when we do not have a car waiting but the
+      // other side does. If we've had the turn for too long and the
+      // other side has a car that wants to go. Otherwise, the side
+      // with the turn keeps it
       hiphop {
         if (this[mySignalTurn].pre) {
           if (this[otherLightCellCarSignal].preval !== "empty"
               && (this[thisLightCellCarSignal].preval === "empty")) {
             emit ${otherSignalTurn}();
             emit ${countSignal}(0);
-	  } else if (this[countSignal].preval >= maxGreen) {
+	  } else if (this[countSignal].preval >= maxGreen
+		     && this[otherLightCellCarSignal].preval !== "empty") {
             emit ${otherSignalTurn}();
             emit ${countSignal}(0);
           } else {
