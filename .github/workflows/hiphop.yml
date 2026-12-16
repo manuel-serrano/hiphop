@@ -25,7 +25,7 @@ jobs:
     - run: npm install
     - run: npm run prepare
     - run: npm test
-    - run: npm test.uncycle
-    - run: npm test.nonative
-    - run: npm test.forcenative
+    - run: npm run test.uncycle
+    - run: npm run test.nonative
+    - run: npm run test.forcenative
     - run: HIPHOP_RT_ITERATIONS=1000 npm run test.random
