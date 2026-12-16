@@ -39,4 +39,8 @@ try {
    mach.outbuf = "error\n";
 }
 
+if (process.env.HIPHOP_TEST) {
+   console.log(mach.outbuf);
+}
+
 // NODE_OPTIONS="--enable-source-maps --no-warnings --loader @hop/hiphop/lib/hiphop-loader.mjs" node out/hiphop-loopUnroll-trapUnroll-nonative-uncycle-2026-10-8-16:33/hiphop.hh.mjs

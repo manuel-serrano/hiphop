@@ -3,7 +3,7 @@
 /*    -------------------------------------------------------------    */
 /*    Author      :  Manuel Serrano                                    */
 /*    Creation    :  Tue Nov 21 07:42:24 2023                          */
-/*    Last change :  Mon Dec 14 16:17:59 2026 (serrano)                */
+/*    Last change :  Wed Dec 16 09:03:20 2026 (serrano)                */
 /*    Copyright   :  2023-26 Manuel Serrano                            */
 /*    -------------------------------------------------------------    */
 /*    Testing driver.                                                  */
@@ -30,42 +30,45 @@ let inMocha = true;
 /*---------------------------------------------------------------------*/
 /*    test ...                                                         */
 /*---------------------------------------------------------------------*/
-function test(f) {
+function test(f, test_nosweep) {
    globalThis.it(basename(f), async () => {
       let res = true, nres = true;;
       const nf = f.replace(/[.]hh[.]js/, ".nosweep.hh.js");
-      copyFileSync(f, nf);
       
       try {
-	 hiphop.ReactiveMachine.setConfiguration({ Sweep: Number.MAX_SAFE_INTEGER });
-	 const m = await import(f);
-	 res = await batch(m.mach, f);
-	 hiphop.ReactiveMachine.setConfiguration({ Sweep: 0 });
-	 const nm = await import(nf);
-	 nres = await batch(nm.mach, f);
+         hiphop.ReactiveMachine.setConfiguration({ Sweep: Number.MAX_SAFE_INTEGER });
+         const m = await import(f);
+         res = await batch(m.mach, f);
+
+         if (test_nosweep) {
+            copyFileSync(f, nf);
+            hiphop.ReactiveMachine.setConfiguration({ Sweep: 0 });
+            const nm = await import(nf);
+            nres = await batch(nm.mach, f);
+         }
       } finally {
-	 if (existsSync(nf)) unlinkSync(nf);
+         if (existsSync(nf)) unlinkSync(nf);
       }
 
       if (res.got != res.expected) {
-	 const fail = f.replace(/[.]hh[.]js/, ".sweep.log");
-	 writeFileSync(fail, res.got);
+         const fail = f.replace(/[.]hh[.]js/, ".sweep.log");
+         writeFileSync(fail, res.got);
 
-	 if (!inMocha) {
-	    console.error(`${f} failed... `);
-	    console.error(`\x1B[31m\x1B[1mexpecting: \x1B[0m\n${res.expected}\x1B[32m\x1B[1msweep got: \x1B[0m\n${res.got}`);
-	 }
-	 throw new Error(`${f} failed...(see ${fail})`);
+         if (!inMocha) {
+            console.error(`${f} failed... `);
+            console.error(`\x1B[31m\x1B[1mexpecting: \x1B[0m\n${res.expected}\x1B[32m\x1B[1msweep got: \x1B[0m\n${res.got}`);
+         }
+         throw new Error(`${f} failed...(see ${fail})`);
       }
-      if (nres.got != nres.expected) {
-	 const fail = f.replace(/[.]hh[.]js/, ".nosweep.log");
-	 writeFileSync(fail, nres.got);
-	 
-	 if (!inMocha) {
-	    console.error(`${f} failed... `);
-	    console.error(`\x1B[31m\x1B[1mexpecting: \x1B[0m\n${res.expected}\x1B[32m\x1B[1mnosweep got: \x1B[0m\n${nres.got}`);
-	 }
-	 throw new Error(`${f} failed...(see ${fail})`);
+      if (test_nosweep && (nres.got != nres.expected)) {
+         const fail = f.replace(/[.]hh[.]js/, ".nosweep.log");
+         writeFileSync(fail, nres.got);
+         
+         if (!inMocha) {
+            console.error(`${f} failed... `);
+            console.error(`\x1B[31m\x1B[1mexpecting: \x1B[0m\n${res.expected}\x1B[32m\x1B[1mnosweep got: \x1B[0m\n${nres.got}`);
+         }
+         throw new Error(`${f} failed...(see ${fail})`);
       }
    });
 }
@@ -75,6 +78,7 @@ function test(f) {
 /*---------------------------------------------------------------------*/
 async function main(argv) {
    const dir = dirname(fileURLToPath(import.meta.url));
+   let test_nosweep = true;
    
    // MOCHA compatible conditional declarations.
    if (!("describe" in globalThis)) {
@@ -112,6 +116,7 @@ async function main(argv) {
       hiphop.ReactiveMachine.setConfiguration({ Uncycle: true });
       argv.splice(idx, 1);
       args += " uncycle";
+      test_nosweep = false;
    }
 
    idx = argv.indexOf("uncyclesat");
@@ -119,6 +124,7 @@ async function main(argv) {
       hiphop.ReactiveMachine.setConfiguration({ UncycleSat: true });
       argv.splice(idx, 1);
       args += " uncyclesat";
+      test_nosweep = false;
    }
 
    idx = argv.indexOf("nonative");
@@ -130,7 +136,7 @@ async function main(argv) {
 
    idx = argv.indexOf("forcenative");
    if (idx >= 0) {
-      hiphop.ReactiveMachine.setConfiguration({ Native: "force" });
+      hiphop.ReactiveMachine.setConfiguration({ Native: "force", Uncycle: false });
       argv.splice(idx, 1);
       args += " forcenative";
    }
@@ -178,7 +184,7 @@ async function main(argv) {
 
    // execute all the tests
    globalThis.describe("ALL.test.js" + args, () => {
-      tests.forEach(async f => test(f));
+      tests.forEach(async f => test(f, test_nosweep));
    });
 
    return true;

@@ -1,3 +1,4 @@
+#!/bin/env -S node --enable-source-maps --no-warnings --loader @hop/hiphop/lib/hiphop-loader.mjs
 "use @hop/hiphop"
 "use hopscript"
 
@@ -17,3 +18,8 @@ hiphop module prg() {
 }
 
 export const mach = new hh.ReactiveMachine(prg, "Incr");
+
+if (process.env.HIPHOP_TEST) {
+   console.log(mach.name() + "...");
+   console.log(mach.outbuf);
+}

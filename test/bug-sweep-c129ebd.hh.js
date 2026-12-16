@@ -52,4 +52,8 @@ try {
    mach.outbuf += "*** CAUSALITY ERROR\n";
 }
 
+if (process.env.HIPHOP_TEST) {
+   console.log(mach.outbuf);
+}
+
 // NODE_OPTIONS="--enable-source-maps --no-warnings --loader @hop/hiphop/lib/hiphop-loader.mjs" node out/hiphop-loopUnroll-2026-11-17-4:15/loopUnroll.hh.mjs

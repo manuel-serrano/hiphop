@@ -1,3 +1,4 @@
+#!/bin/env -S node --enable-source-maps --no-warnings --loader @hop/hiphop/lib/hiphop-loader.mjs
 "use @hop/hiphop";
 "use hopscript";
 
@@ -47,4 +48,10 @@ export const mach = new hh.ReactiveMachine(prg);
 mach.outbuf = "";
 mach.batchPromise = new Promise((res, rej) => mach.init(res));
 mach.react();
-setTimeout(() => mach.react({exit: true}), 200);
+
+setTimeout(() => {
+   mach.react({exit: true});
+   if (process.env.HIPHOP_TEST) {
+      console.log(mach.outbuf);
+   }
+}, 200);
