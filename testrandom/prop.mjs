@@ -3,7 +3,7 @@
 /*    -------------------------------------------------------------    */
 /*    Author      :  robby findler & manuel serrano                    */
 /*    Creation    :  Tue May 27 16:44:27 2025                          */
-/*    Last change :  Tue Nov 17 18:28:55 2026 (serrano)                */
+/*    Last change :  Thu Dec 17 09:07:16 2026 (serrano)                */
 /*    Copyright   :  2025-26 robby findler & manuel serrano            */
 /*    -------------------------------------------------------------    */
 /*    Testing execution engines and compilers                          */
@@ -42,7 +42,7 @@ class Prop {
       if (this.#systems.length === 0) {
 	 throw new TypeError("Prop: no system defined");
       } else {
-	 console.log("Testing:", this.#systems.map(({name}) => name));
+	 console.log("Testing:", this.#systems.map(({name}) => name).join(", "));
       }
       
       this.#systems.forEach(s => {
