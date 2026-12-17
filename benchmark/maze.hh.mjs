@@ -118,8 +118,6 @@ function show(size,signals) {
 }
 
 function run(size, opts) {
-   process.stdout.write(paddingL(opts.name, 10) + "... ");
-   
    const mkPrgm = () => Illumination(size,size);
    const mkMach = (prgm) => new hh.ReactiveMachine(prgm, opts);
    const run = (mach) => {
@@ -139,6 +137,8 @@ function run(size, opts) {
       }
    }
 
+   process.stdout.write(paddingL(opts.name, 10) + "... ");
+   
    const res = bench(mkPrgm, mkMach, run);
    
    console.log(report(res));

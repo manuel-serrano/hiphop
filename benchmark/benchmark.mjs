@@ -3,7 +3,7 @@
 /*    -------------------------------------------------------------    */
 /*    Author      :  manuel serrano                                    */
 /*    Creation    :  Thu Dec 17 10:48:56 2026                          */
-/*    Last change :  Thu Dec 17 12:53:34 2026 (serrano)                */
+/*    Last change :  Thu Dec 17 13:33:02 2026 (serrano)                */
 /*    Copyright   :  2026 manuel serrano                               */
 /*    -------------------------------------------------------------    */
 /*    benchmark harness for HipHop                                     */
@@ -64,6 +64,7 @@ function bench(mkPrgm, mkMach, run) {
       prgm: prgmChrono.result(),
       mach: machChrono.result(),
       react: reactChrono.result(),
+      gates: { length: mach.nets.length },
       output: mach.outbuf
    }
 }
@@ -115,6 +116,7 @@ function paddingR(str, padding) {
 function report(res) {
    return "prgm: " + paddingR(res.prgm.elapsed.toFixed(2), 8)
       + " mach: " + paddingR(res.mach.elapsed.toFixed(2), 8)
-      + " react: " + paddingR(res.react.elapsed.toFixed(2), 8);
+      + " react: " + paddingR(res.react.elapsed.toFixed(2), 8)
+      + " size: " + paddingR(res.gates.length, 8);
 }
 

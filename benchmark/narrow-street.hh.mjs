@@ -559,6 +559,8 @@ function run(opts) {
       return bench(mkPrgm, mkMach, run);
    }
 
+   process.stdout.write(paddingL(opts.name, 10) + "... ");
+   
    const run1 = runexample(
       "three cars navigate the narrow section", 3, 3,
       {"cell_ll1": "right", "cell_ur1": "left", "cell_ur2": "left"},
