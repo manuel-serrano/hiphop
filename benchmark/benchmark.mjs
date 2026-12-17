@@ -3,14 +3,14 @@
 /*    -------------------------------------------------------------    */
 /*    Author      :  manuel serrano                                    */
 /*    Creation    :  Thu Dec 17 10:48:56 2026                          */
-/*    Last change :  Thu Dec 17 11:34:12 2026 (serrano)                */
+/*    Last change :  Thu Dec 17 12:53:34 2026 (serrano)                */
 /*    Copyright   :  2026 manuel serrano                               */
 /*    -------------------------------------------------------------    */
 /*    benchmark harness for HipHop                                     */
 /*=====================================================================*/
 import { performance } from "node:perf_hooks";
 
-export { Chronometer, bench, report, paddingL, paddingR };
+export { Chronometer, bench, mergeResults, report, paddingL, paddingR };
 
 /*---------------------------------------------------------------------*/
 /*    Chronometer ...                                                  */
@@ -24,7 +24,7 @@ class Chronometer {
       this.#name = name;
    }
 
-   report() {
+   result() {
       return {
          name: this.#name,
          elapsed: this.#elapsed,
@@ -34,6 +34,7 @@ class Chronometer {
    
    run(proc, ...args) {
       this.#count++;
+
       const start = performance.now();
       const res = proc(...args);
       const end = performance.now();
@@ -60,11 +61,30 @@ function bench(mkPrgm, mkMach, run) {
    const react = reactChrono.run(run, mach);
 
    return {
-      prgm: prgmChrono.report(),
-      mach: machChrono.report(),
-      react: reactChrono.report(),
+      prgm: prgmChrono.result(),
+      mach: machChrono.result(),
+      react: reactChrono.result(),
       output: mach.outbuf
    }
+}
+
+/*---------------------------------------------------------------------*/
+/*    mergeResults ...                                                 */
+/*---------------------------------------------------------------------*/
+function mergeResults(r1, r2) {
+   const merge = {};
+   
+   for (let k of Object.keys(r1)) {
+      const o = {};
+      
+      for (let l of Object.keys(r1[k])) {
+         o[l] = r1[k][l] + r2[k][l];
+      }
+
+      merge[k] = o;
+   }
+
+   return merge;
 }
 
 /*---------------------------------------------------------------------*/

@@ -156,5 +156,5 @@ function run(size, opts) {
 
 console.log("fg...");
 run(20, { name: "nonative", native: "none" });
-run(20, { name: "auto", native: "force", forceJit: true });
-run(20, { name: "uncycle", uncycle: true, native: "auto", forceJit: true });
+run(20, { name: "auto", native: "force", "%forceJit": true });
+run(20, { name: "uncycle", uncycle: true, native: "auto", "%forceJit": true });

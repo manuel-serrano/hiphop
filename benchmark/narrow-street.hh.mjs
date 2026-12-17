@@ -1,4 +1,6 @@
+#!/bin/env -S node --allow-natives-syntax --enable-source-maps --no-warnings --loader @hop/hiphop/lib/hiphop-loader.mjs
 import * as hh from "@hop/hiphop";
+import { bench, report, paddingL, mergeResults } from "./benchmark.mjs";
 
 /*
 
@@ -535,23 +537,45 @@ function show(mach, streetObjs) {
   return strs.join("\n") + "\n";
 }
 
-function runexample(description, twoLaneSize, oneLaneSize, initialSignals, reactions) {
-  const streetObjs = Street(twoLaneSize, oneLaneSize);
-  const mach = new hh.ReactiveMachine(MachineCode(streetObjs));
-  mach.outbuf = description + "\n";
-  mach.react(initialSignals);
-  mach.outbuf += show(mach, streetObjs);
-  for (const i = 0; i < reactions-1; i++) {
-    mach.outbuf += "\n";
-    mach.react();
-    mach.outbuf += show(mach, streetObjs);
-  }
-  return mach;
+function run(opts) {
+   
+   function runexample(description, twoLaneSize, oneLaneSize, initialSignals, reactions) {
+      const streetObjs = Street(twoLaneSize, oneLaneSize);
+      const mkPrgm = () => {
+         return MachineCode(streetObjs);
+      };
+      const mkMach = (prgm) => new hh.ReactiveMachine(prgm, opts);
+      const run = (mach) => {
+         mach.outbuf = description + "\n";
+         mach.react(initialSignals);
+         mach.outbuf += show(mach, streetObjs);
+         for (const i = 0; i < reactions-1; i++) {
+            mach.outbuf += "\n";
+            mach.react();
+            mach.outbuf += show(mach, streetObjs);
+         }
+      };
+
+      return bench(mkPrgm, mkMach, run);
+   }
+
+   const run1 = runexample(
+      "three cars navigate the narrow section", 3, 3,
+      {"cell_ll1": "right", "cell_ur1": "left", "cell_ur2": "left"},
+      14);
+   const run2 = runexample(
+      "a crash", 1,5,
+      {"cell_ow0": "right", "cell_ow4": "left"},
+      4);
+
+   const res = mergeResults(run1, run2);
+   
+   console.log(report(res));
+   console.error(JSON.stringify(res))
 }
 
-export const mach = runexample("three cars navigate the narrow section", 3, 3,
-			       {"cell_ll1": "right",
-				"cell_ur1": "left",
-				"cell_ur2": "left"},
-			       14);
-mach.outbuf += "\n" + runexample("a crash", 1,5,{"cell_ow0": "right", "cell_ow4": "left"},4).outbuf;
+console.log("narrow-street...");
+run({ name: "nonative", native: "none" });
+run({ name: "auto", native: "force", "%forceJit": true });
+run({ name: "uncycle", uncycle: true, native: "auto", "%forceJit": true });
+

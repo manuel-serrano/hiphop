@@ -122,7 +122,7 @@ function run(size, opts) {
    
    const mkPrgm = () => Illumination(size,size);
    const mkMach = (prgm) => new hh.ReactiveMachine(prgm, opts);
-   const mkRun = (mach) => {
+   const run = (mach) => {
       mach.outbuf = "";
       const signals = {px: 0, py: 0};
       
@@ -139,7 +139,7 @@ function run(size, opts) {
       }
    }
 
-   const res = bench(mkPrgm, mkMach, mkRun);
+   const res = bench(mkPrgm, mkMach, run);
    
    console.log(report(res));
    console.error(JSON.stringify(res))
@@ -147,5 +147,5 @@ function run(size, opts) {
 
 console.log("maze...");
 run(4, { name: "nonative", native: "none" });
-run(4, { name: "auto", native: "force", forceJit: true });
-run(4, { name: "uncycle", uncycle: true, native: "auto", forceJit: true });
+run(4, { name: "auto", native: "force", "%forceJit": true });
+run(4, { name: "uncycle", uncycle: true, native: "auto", "%forceJit": true });
