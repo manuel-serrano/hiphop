@@ -1,0 +1,100 @@
+/*=====================================================================*/
+/*    serrano/prgm/project/hiphop/hiphop/benchmark/benchmark.mjs       */
+/*    -------------------------------------------------------------    */
+/*    Author      :  manuel serrano                                    */
+/*    Creation    :  Thu Dec 17 10:48:56 2026                          */
+/*    Last change :  Thu Dec 17 11:34:12 2026 (serrano)                */
+/*    Copyright   :  2026 manuel serrano                               */
+/*    -------------------------------------------------------------    */
+/*    benchmark harness for HipHop                                     */
+/*=====================================================================*/
+import { performance } from "node:perf_hooks";
+
+export { Chronometer, bench, report, paddingL, paddingR };
+
+/*---------------------------------------------------------------------*/
+/*    Chronometer ...                                                  */
+/*---------------------------------------------------------------------*/
+class Chronometer {
+   #elapsed = 0;
+   #count = 0;
+   #name;
+   
+   constructor(name) {
+      this.#name = name;
+   }
+
+   report() {
+      return {
+         name: this.#name,
+         elapsed: this.#elapsed,
+         count: this.#count
+      }
+   }
+   
+   run(proc, ...args) {
+      this.#count++;
+      const start = performance.now();
+      const res = proc(...args);
+      const end = performance.now();
+
+      this.#elapsed = (end - start);
+      return res;
+   }
+   
+   reset() {
+      this.elapsed = 0;
+   }
+}
+
+/*---------------------------------------------------------------------*/
+/*    bench ...                                                        */
+/*---------------------------------------------------------------------*/
+function bench(mkPrgm, mkMach, run) {
+   const prgmChrono = new Chronometer("prgm");
+   const machChrono = new Chronometer("machine");
+   const reactChrono = new Chronometer("react");
+
+   const prgm = prgmChrono.run(mkPrgm);
+   const mach = machChrono.run(mkMach, prgm);
+   const react = reactChrono.run(run, mach);
+
+   return {
+      prgm: prgmChrono.report(),
+      mach: machChrono.report(),
+      react: reactChrono.report(),
+      output: mach.outbuf
+   }
+}
+
+/*---------------------------------------------------------------------*/
+/*    paddingL ...                                                     */
+/*---------------------------------------------------------------------*/
+function paddingL(str, padding) {
+   if (str.length < padding) {
+      return " ".repeat(padding - str.length) + str;
+   } else {
+      return str;
+   }
+}
+      
+/*---------------------------------------------------------------------*/
+/*    paddingR ...                                                     */
+/*---------------------------------------------------------------------*/
+function paddingR(str, padding) {
+   if (str.length < padding) {
+      return str + " ".repeat(padding - str.length);
+   } else {
+      return str;
+   }
+}
+      
+/*---------------------------------------------------------------------*/
+/*    report ...                                                       */
+/*---------------------------------------------------------------------*/
+function report(res) {
+   return "prgm: " + paddingR(res.prgm.elapsed.toFixed(2), 8)
+      + " mach: " + paddingR(res.mach.elapsed.toFixed(2), 8)
+      + " react: " + paddingR(res.react.elapsed.toFixed(2), 8);
+}
+
