@@ -97,3 +97,23 @@ Running it with rocq:
 ```
 testrandom/rocq.sh /tmp/bug.hh.json
 ```
+
+Testing the Rhombus circuit compiler
+------------------------------------
+
+The `rhombus` system (`rhombus.mjs`) runs each program with the HipHop
+circuits of udem-dlteam/circuit-compilation. Install its packages once
+(`make install` in circuit-compilation, so that `racket` finds the
+`hiphop` collection), then:
+
+```
+HIPHOP_RT_SYSTEMS="hiphop rhombus" npm run test.random
+```
+
+Each program is written to `/tmp/prog.hh.rhm` and run with `racket`
+(`HIPHOP_RT_RACKET` overrides the executable). Its config restricts the
+generator to what the circuits support: no expressions, `pre` or
+derived statements, and `if` only on one signal. A program that does
+not compile or run gives one reaction of status `error`, with Racket's
+message, which is shrunk like any other failure. The repro file
+`out/<dir>/rhombus.hh.rhm` runs with `racket`.
