@@ -578,6 +578,7 @@ function run(opts) {
 
 console.log("narrow-street...");
 run({ name: "nonative", native: "none" });
-run({ name: "auto", native: "force", "%forceJit": true });
+run({ name: "native", native: "force", "%forceJit": true });
 run({ name: "uncycle", uncycle: true, native: "auto", "%forceJit": true });
+run({ name: "sat", uncycleSat: true, native: "auto", "%forceJit": true });
 

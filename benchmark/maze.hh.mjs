@@ -147,5 +147,6 @@ function run(size, opts) {
 
 console.log("maze...");
 run(4, { name: "nonative", native: "none" });
-run(4, { name: "auto", native: "force", "%forceJit": true });
+run(4, { name: "native", native: "force", "%forceJit": true });
 run(4, { name: "uncycle", uncycle: true, native: "auto", "%forceJit": true });
+run(4, { name: "sat", uncycleSat: true, native: "auto", "%forceJit": true });
