@@ -1,0 +1,101 @@
+0 demand=2 lead=0 faulty= run=0 SHORTAGE
+1 demand=1 lead=0 faulty= run=0
+2 demand=1 lead=0 faulty= run=0
+3 demand=0 lead=0 faulty= run=
+4 demand=0 lead=0 faulty=0 run=
+5 demand=1 lead=0 faulty=0 run= SHORTAGE
+6 demand=1 lead=0 faulty=0 run= SHORTAGE
+7 demand=1 lead=0 faulty=0 run= SHORTAGE
+8 demand=2 lead=0 faulty=0 run= SHORTAGE
+9 demand=2 lead=0 faulty=0 run= SHORTAGE
+10 demand=2 lead=0 faulty=0 run= SHORTAGE
+11 demand=3 lead=0 faulty=0 run= SHORTAGE
+12 demand=3 lead=0 faulty=0 run= SHORTAGE
+13 demand=3 lead=0 faulty=0 run= SHORTAGE
+14 demand=3 lead=0 faulty=0 run= SHORTAGE
+15 demand=3 lead=0 faulty= run=0 SHORTAGE
+16 demand=3 lead=0 faulty= run=0 SHORTAGE
+17 demand=3 lead=0 faulty= run=0 SHORTAGE
+18 demand=3 lead=0 faulty=0 run= SHORTAGE
+19 demand=3 lead=0 faulty= run=0 SHORTAGE
+20 demand=3 lead=0 faulty= run=0 SHORTAGE
+21 demand=3 lead=0 faulty=0 run= SHORTAGE
+22 demand=3 lead=0 faulty=0 run= SHORTAGE
+23 demand=3 lead=0 faulty=0 run= SHORTAGE
+24 demand=3 lead=0 faulty=0 run= SHORTAGE
+25 demand=3 lead=0 faulty=0 run= SHORTAGE
+26 demand=3 lead=0 faulty=0 run= SHORTAGE
+27 demand=3 lead=0 faulty=0 run= SHORTAGE
+28 demand=3 lead=0 faulty=0 run= SHORTAGE
+29 demand=2 lead=0 faulty=0 run= SHORTAGE
+30 demand=1 lead=0 faulty=0 run= SHORTAGE
+31 demand=1 lead=0 faulty= run=0
+32 demand=2 lead=0 faulty= run=0 SHORTAGE
+33 demand=2 lead=0 faulty= run=0 SHORTAGE
+34 demand=2 lead=0 faulty= run=0 SHORTAGE
+35 demand=2 lead=0 faulty=0 run= SHORTAGE
+36 demand=2 lead=0 faulty=0 run= SHORTAGE
+37 demand=2 lead=0 faulty=0 run= SHORTAGE
+38 demand=2 lead=0 faulty=0 run= SHORTAGE
+39 demand=3 lead=0 faulty=0 run= SHORTAGE
+40 demand=3 lead=0 faulty=0 run= SHORTAGE
+41 demand=3 lead=0 faulty=0 run= SHORTAGE
+42 demand=3 lead=0 faulty=0 run= SHORTAGE
+43 demand=3 lead=0 faulty=0 run= SHORTAGE
+44 demand=3 lead=0 faulty=0 run= SHORTAGE
+45 demand=3 lead=0 faulty=0 run= SHORTAGE
+46 demand=3 lead=0 faulty=0 run= SHORTAGE
+47 demand=2 lead=0 faulty=0 run= SHORTAGE
+48 demand=3 lead=0 faulty=0 run= SHORTAGE
+49 demand=2 lead=0 faulty=0 run= SHORTAGE
+50 demand=1 lead=0 faulty=0 run= SHORTAGE
+51 demand=1 lead=0 faulty=0 run= SHORTAGE
+52 demand=1 lead=0 faulty=0 run= SHORTAGE
+53 demand=1 lead=0 faulty=0 run= SHORTAGE
+54 demand=1 lead=0 faulty=0 run= SHORTAGE
+55 demand=1 lead=0 faulty=0 run= SHORTAGE
+56 demand=1 lead=0 faulty=0 run= SHORTAGE
+57 demand=1 lead=0 faulty=0 run= SHORTAGE
+58 demand=2 lead=0 faulty=0 run= SHORTAGE
+59 demand=2 lead=0 faulty=0 run= SHORTAGE
+60 demand=2 lead=0 faulty=0 run= SHORTAGE
+61 demand=2 lead=0 faulty=0 run= SHORTAGE
+62 demand=2 lead=0 faulty=0 run= SHORTAGE
+63 demand=2 lead=0 faulty=0 run= SHORTAGE
+64 demand=2 lead=0 faulty=0 run= SHORTAGE
+65 demand=2 lead=0 faulty= run=0 SHORTAGE
+66 demand=2 lead=0 faulty= run=0 SHORTAGE
+67 demand=2 lead=0 faulty=0 run= SHORTAGE
+68 demand=2 lead=0 faulty=0 run= SHORTAGE
+69 demand=1 lead=0 faulty=0 run= SHORTAGE
+70 demand=1 lead=0 faulty=0 run= SHORTAGE
+71 demand=0 lead=0 faulty=0 run=
+72 demand=0 lead=0 faulty=0 run=
+73 demand=0 lead=0 faulty=0 run=
+74 demand=0 lead=0 faulty= run=
+75 demand=0 lead=0 faulty=0 run=
+76 demand=0 lead=0 faulty=0 run=
+77 demand=0 lead=0 faulty= run=
+78 demand=0 lead=0 faulty= run=
+79 demand=0 lead=0 faulty= run=
+80 demand=0 lead=0 faulty= run=
+81 demand=1 lead=0 faulty=0 run= SHORTAGE
+82 demand=1 lead=0 faulty=0 run= SHORTAGE
+83 demand=1 lead=0 faulty=0 run= SHORTAGE
+84 demand=1 lead=0 faulty=0 run= SHORTAGE
+85 demand=1 lead=0 faulty=0 run= SHORTAGE
+86 demand=1 lead=0 faulty=0 run= SHORTAGE
+87 demand=0 lead=0 faulty=0 run=
+88 demand=0 lead=0 faulty= run=
+89 demand=0 lead=0 faulty=0 run=
+90 demand=1 lead=0 faulty=0 run= SHORTAGE
+91 demand=1 lead=0 faulty=0 run= SHORTAGE
+92 demand=1 lead=0 faulty= run=0
+93 demand=1 lead=0 faulty= run=0
+94 demand=1 lead=0 faulty= run=0
+95 demand=1 lead=0 faulty= run=0
+96 demand=1 lead=0 faulty=0 run= SHORTAGE
+97 demand=1 lead=0 faulty=0 run= SHORTAGE
+98 demand=0 lead=0 faulty=0 run=
+99 demand=1 lead=0 faulty= run=0
+hours=19
